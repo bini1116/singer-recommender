@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 480">
+  <!-- 箭头定义 -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#000"/>
+    </marker>
+  </defs>
+
+  <!-- 标题 -->
+  <text x="425" y="30" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#000">图5-1 系统部署流程图</text>
+  
+  <!-- 开始节点 -->
+  <circle cx="50" cy="110" r="12" fill="#000" stroke="#000" stroke-width="2"/>
+  <path d="M 62 110 L 85 110" stroke="#000" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  
+  <!-- 阶段1: 环境准备 -->
+  <rect x="90" y="75" width="160" height="70" rx="10" ry="10" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="170" y="100" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#000">1. 环境准备</text>
+  <text x="100" y="118" font-family="Arial, sans-serif" font-size="9" fill="#000">JDK 8+ | Node.js 16+</text>
+  <text x="100" y="133" font-family="Arial, sans-serif" font-size="9" fill="#000">MySQL 8.0</text>
+  
+  <path d="M 250 110 L 285 110" stroke="#000" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  
+  <!-- 阶段2: 依赖安装 -->
+  <rect x="290" y="75" width="160" height="70" rx="10" ry="10" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="370" y="100" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#000">2. 依赖安装</text>
+  <text x="300" y="118" font-family="Arial, sans-serif" font-size="9" fill="#000">1-部署.bat</text>
+  <text x="300" y="133" font-family="Arial, sans-serif" font-size="9" fill="#000">npm install | mvn install</text>
+  
+  <path d="M 450 110 L 485 110" stroke="#000" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  
+  <!-- 阶段3: 数据库初始化 -->
+  <rect x="490" y="75" width="170" height="70" rx="10" ry="10" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="575" y="100" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#000">3. 数据库初始化</text>
+  <text x="500" y="118" font-family="Arial, sans-serif" font-size="9" fill="#000">STEP1-初始化数据库.bat</text>
+  <text x="500" y="133" font-family="Arial, sans-serif" font-size="9" fill="#000">创建DB | 导入Schema</text>
+  
+  <path d="M 575 145 L 575 175" stroke="#000" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  
+  <!-- 阶段4: 启动后端 -->
+  <rect x="490" y="180" width="170" height="70" rx="10" ry="10" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="575" y="205" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#000">4. 启动后端</text>
+  <text x="500" y="223" font-family="Arial, sans-serif" font-size="9" fill="#000">STEP2-启动后端.bat</text>
+  <text x="500" y="238" font-family="Arial, sans-serif" font-size="9" fill="#000">SpringBoot :8080</text>
+  
+  <path d="M 490 215 L 455 215" stroke="#000" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  
+  <!-- 阶段5: 启动前端 -->
+  <rect x="290" y="180" width="160" height="70" rx="10" ry="10" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="370" y="205" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#000">5. 启动前端</text>
+  <text x="300" y="223" font-family="Arial, sans-serif" font-size="9" fill="#000">STEP3-启动前端.bat</text>
+  <text x="300" y="238" font-family="Arial, sans-serif" font-size="9" fill="#000">Vite Dev Server :5173</text>
+  
+  <path d="M 290 215 L 255 215" stroke="#000" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  
+  <!-- 阶段6: 访问系统 -->
+  <rect x="90" y="180" width="160" height="70" rx="10" ry="10" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="170" y="205" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#000">6. 访问系统</text>
+  <text x="100" y="223" font-family="Arial, sans-serif" font-size="9" fill="#000">http://localhost:5173</text>
+  <text x="100" y="238" font-family="Arial, sans-serif" font-size="9" fill="#000">部署完成</text>
+  
+  <!-- 结束节点 -->
+  <path d="M 90 215 L 62 215" stroke="#000" stroke-width="1.5"/>
+  <circle cx="50" cy="215" r="10" fill="#fff" stroke="#000" stroke-width="2"/>
+  <circle cx="50" cy="215" r="6" fill="#000"/>
+  
+  <!-- 测试账号信息 (UML Note) -->
+  <polygon points="90,280 90,370 380,370 380,290 370,280" fill="#fff" stroke="#000" stroke-width="1"/>
+  <polygon points="370,280 380,290 370,290" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="105" y="300" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#000">«测试账号»</text>
+  <text x="105" y="320" font-family="Arial, sans-serif" font-size="10" fill="#000">管理员: admin / admin123</text>
+  <text x="105" y="338" font-family="Arial, sans-serif" font-size="10" fill="#000">普通用户: user1 / 123456</text>
+  <text x="105" y="356" font-family="Arial, sans-serif" font-size="9" fill="#000">(首次运行自动创建)</text>
+  
+  <!-- 注意事项 (UML Note) -->
+  <polygon points="410,280 410,370 780,370 780,290 770,280" fill="#fff" stroke="#000" stroke-width="1"/>
+  <polygon points="770,280 780,290 770,290" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="425" y="300" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#000">«注意事项»</text>
+  <text x="425" y="320" font-family="Arial, sans-serif" font-size="10" fill="#000">1. 确保MySQL服务已启动</text>
+  <text x="425" y="338" font-family="Arial, sans-serif" font-size="10" fill="#000">2. 检查端口8080和5173未被占用</text>
+  <text x="425" y="356" font-family="Arial, sans-serif" font-size="10" fill="#000">3. 按顺序执行脚本，等待上一步完成</text>
+  
+  <!-- 图例 -->
+  <rect x="90" y="390" width="690" height="40" fill="#fff" stroke="#000" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="105" y="415" font-family="Arial, sans-serif" font-size="9" fill="#000">图例: ● 初始节点 | ◉ 终止节点 | ─▶ 控制流 | ▢ 活动节点 (UML Activity Diagram)</text>
+</svg>
+

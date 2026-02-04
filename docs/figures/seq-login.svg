@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 700">
+  <!-- 标题 -->
+  <text x="425" y="30" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#000">图4-1 用户登录时序图</text>
+  
+  <!-- 参与者 -->
+  <rect x="50" y="60" width="120" height="50" fill="#e8e8e8" stroke="#000" stroke-width="2"/>
+  <text x="110" y="90" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#000">用户</text>
+  
+  <rect x="230" y="60" width="120" height="50" fill="#e8e8e8" stroke="#000" stroke-width="2"/>
+  <text x="290" y="90" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#000">前端页面</text>
+  
+  <rect x="410" y="60" width="120" height="50" fill="#e8e8e8" stroke="#000" stroke-width="2"/>
+  <text x="470" y="90" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#000">后端API</text>
+  
+  <rect x="590" y="60" width="120" height="50" fill="#e8e8e8" stroke="#000" stroke-width="2"/>
+  <text x="650" y="90" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#000">数据库</text>
+  
+  <!-- 生命线 -->
+  <line x1="110" y1="110" x2="110" y2="650" stroke="#000" stroke-width="1" stroke-dasharray="5,5"/>
+  <line x1="290" y1="110" x2="290" y2="650" stroke="#000" stroke-width="1" stroke-dasharray="5,5"/>
+  <line x1="470" y1="110" x2="470" y2="650" stroke="#000" stroke-width="1" stroke-dasharray="5,5"/>
+  <line x1="650" y1="110" x2="650" y2="650" stroke="#000" stroke-width="1" stroke-dasharray="5,5"/>
+  
+  <!-- 激活框 -->
+  <rect x="105" y="140" width="10" height="460" fill="#d0d0d0" stroke="#000" stroke-width="1"/>
+  <rect x="285" y="160" width="10" height="420" fill="#d0d0d0" stroke="#000" stroke-width="1"/>
+  <rect x="465" y="220" width="10" height="340" fill="#d0d0d0" stroke="#000" stroke-width="1"/>
+  <rect x="645" y="280" width="10" height="100" fill="#d0d0d0" stroke="#000" stroke-width="1"/>
+  
+  <!-- 消息1: 输入用户名密码 -->
+  <line x1="115" y1="150" x2="285" y2="150" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="200" y="145" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#000">1. 输入用户名密码</text>
+  
+  <!-- 消息2: 表单验证 -->
+  <path d="M 295 170 L 320 170 L 320 200 L 295 200" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="345" y="185" font-family="Arial, sans-serif" font-size="11" fill="#000">2. 表单验证</text>
+  
+  <!-- 消息3: POST /api/auth/login -->
+  <line x1="295" y1="210" x2="465" y2="210" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="380" y="205" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#000">3. POST /api/auth/login</text>
+  <text x="380" y="225" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#666">{username, password}</text>
+  
+  <!-- 消息4: 参数校验 -->
+  <path d="M 475 240 L 500 240 L 500 270 L 475 270" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="525" y="255" font-family="Arial, sans-serif" font-size="11" fill="#000">4. 参数校验</text>
+  
+  <!-- 消息5: 查询用户 -->
+  <line x1="475" y1="290" x2="645" y2="290" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="560" y="285" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#000">5. 查询用户</text>
+  <text x="560" y="305" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#666">SELECT * FROM user WHERE username=?</text>
+  
+  <!-- 消息6: 返回用户信息 -->
+  <line x1="645" y1="320" x2="475" y2="320" stroke="#000" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowhead)"/>
+  <text x="560" y="315" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#000">6. 用户信息</text>
+  
+  <!-- 消息7: BCrypt验证密码 -->
+  <path d="M 475 340 L 500 340 L 500 380 L 475 380" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="525" y="360" font-family="Arial, sans-serif" font-size="11" fill="#000">7. BCrypt验证密码</text>
+  
+  <!-- 消息8: 生成JWT令牌 -->
+  <path d="M 475 400 L 500 400 L 500 440 L 475 440" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="525" y="420" font-family="Arial, sans-serif" font-size="11" fill="#000">8. 生成JWT令牌</text>
+  
+  <!-- 消息9: 返回令牌和用户信息 -->
+  <line x1="465" y1="460" x2="295" y2="460" stroke="#000" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowhead)"/>
+  <text x="380" y="455" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#000">9. 返回成功</text>
+  <text x="380" y="475" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#666">{token, user}</text>
+  
+  <!-- 消息10: 存储令牌 -->
+  <path d="M 295 490 L 320 490 L 320 530 L 295 530" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="345" y="510" font-family="Arial, sans-serif" font-size="11" fill="#000">10. 存储令牌到localStorage</text>
+  
+  <!-- 消息11: 更新状态 -->
+  <path d="M 295 540 L 320 540 L 320 570 L 295 570" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="345" y="555" font-family="Arial, sans-serif" font-size="11" fill="#000">11. 更新Pinia状态</text>
+  
+  <!-- 消息12: 跳转首页 -->
+  <line x1="295" y1="590" x2="115" y2="590" stroke="#000" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowhead)"/>
+  <text x="205" y="585" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#000">12. 跳转到首页</text>
+  
+  <!-- 注释框 -->
+  <rect x="20" y="615" width="810" height="50" fill="#fffacd" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="30" y="635" font-family="Arial, sans-serif" font-size="10" fill="#000">注: JWT令牌有效期为7天，后续请求通过Authorization头携带令牌进行身份验证</text>
+  <text x="30" y="655" font-family="Arial, sans-serif" font-size="10" fill="#000">令牌格式: Bearer &lt;token&gt;</text>
+  
+  <!-- 箭头定义 -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#000"/>
+    </marker>
+  </defs>
+</svg>
+

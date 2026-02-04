@@ -1,0 +1,78 @@
+spring:
+  application:
+    name: singer-recommend-system
+  
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/singer_db?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_general_ci&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  
+  # Jackson配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+# MyBatis-Plus配置
+mybatis-plus:
+  configuration:
+    # 日志输出
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 驼峰转换
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      # 主键策略
+      id-type: auto
+      # 逻辑删除
+      logic-delete-field: status
+      logic-delete-value: 0
+      logic-not-delete-value: 1
+  # Mapper XML文件位置
+  mapper-locations: classpath*:mapper/**/*.xml
+
+# JWT配置
+jwt:
+  # 密钥（生产环境请修改）
+  secret: singer-recommend-system-jwt-secret-key-2025
+  # 有效期（7天，单位：毫秒）
+  expiration: 604800000
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  tomcat:
+    uri-encoding: UTF-8
+
+# 日志配置
+logging:
+  level:
+    com.singer: debug
+    org.springframework: info
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"
+
+# 推荐算法配置
+recommend:
+  decay:
+    half-life-days: 90
+  weights:
+    cf-score: 0.7
+    content-score: 0.6
+    hybrid-cf: 0.6
+    hybrid-cb: 0.4
+    user-sim-cosine: 0.7
+    user-sim-jaccard: 0.3
+  diversify:
+    max-per-genre: 3
+

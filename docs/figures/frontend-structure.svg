@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- 标题 -->
+  <text x="400" y="35" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#000">图3-3 前端项目结构图</text>
+
+  <!-- 根目录 -->
+  <rect x="50" y="70" width="700" height="500" fill="none" stroke="#000" stroke-width="2.5"/>
+  <text x="70" y="95" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#000">frontend/</text>
+
+  <!-- src目录 -->
+  <rect x="80" y="110" width="650" height="440" fill="none" stroke="#000" stroke-width="2"/>
+  <text x="100" y="135" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#000">src/</text>
+
+  <!-- views -->
+  <rect x="110" y="150" width="280" height="120" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="120" y="170" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">views/ (页面组件)</text>
+  <line x1="110" y1="177" x2="390" y2="177" stroke="#000" stroke-width="1"/>
+  <text x="120" y="195" font-family="Arial, sans-serif" font-size="10" fill="#000">Home.vue - 首页</text>
+  <text x="120" y="215" font-family="Arial, sans-serif" font-size="10" fill="#000">Singers.vue - 歌手列表</text>
+  <text x="120" y="235" font-family="Arial, sans-serif" font-size="10" fill="#000">SingerDetail.vue - 歌手详情</text>
+  <text x="120" y="255" font-family="Arial, sans-serif" font-size="10" fill="#000">Profile.vue - 个人中心</text>
+
+  <!-- components -->
+  <rect x="420" y="150" width="280" height="120" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="430" y="170" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">components/ (复用组件)</text>
+  <line x1="420" y1="177" x2="700" y2="177" stroke="#000" stroke-width="1"/>
+  <text x="430" y="195" font-family="Arial, sans-serif" font-size="10" fill="#000">LoginDialog.vue - 登录对话框</text>
+  <text x="430" y="215" font-family="Arial, sans-serif" font-size="10" fill="#000">SingerCard.vue - 歌手卡片</text>
+  <text x="430" y="235" font-family="Arial, sans-serif" font-size="10" fill="#000">ReviewList.vue - 评价列表</text>
+  <text x="430" y="255" font-family="Arial, sans-serif" font-size="10" fill="#000">RatingDialog.vue - 评分对话框</text>
+
+  <!-- router -->
+  <rect x="110" y="290" width="280" height="100" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="120" y="310" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">router/ (路由配置)</text>
+  <line x1="110" y1="317" x2="390" y2="317" stroke="#000" stroke-width="1"/>
+  <text x="120" y="335" font-family="Arial, sans-serif" font-size="10" fill="#000">index.js - 路由定义</text>
+  <text x="130" y="355" font-family="Arial, sans-serif" font-size="9" fill="#666">- 路由守卫 (beforeEach)</text>
+  <text x="130" y="370" font-family="Arial, sans-serif" font-size="9" fill="#666">- 权限控制 (meta.requireAuth)</text>
+  <text x="130" y="385" font-family="Arial, sans-serif" font-size="9" fill="#666">- 懒加载配置</text>
+
+  <!-- stores -->
+  <rect x="420" y="290" width="280" height="100" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="430" y="310" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">stores/ (Pinia状态管理)</text>
+  <line x1="420" y1="317" x2="700" y2="317" stroke="#000" stroke-width="1"/>
+  <text x="430" y="335" font-family="Arial, sans-serif" font-size="10" fill="#000">user.js - 用户状态</text>
+  <text x="440" y="355" font-family="Arial, sans-serif" font-size="9" fill="#666">- 登录状态 (isLoggedIn)</text>
+  <text x="440" y="370" font-family="Arial, sans-serif" font-size="9" fill="#666">- 用户信息 (userInfo)</text>
+  <text x="440" y="385" font-family="Arial, sans-serif" font-size="9" fill="#666">- 令牌管理 (token)</text>
+
+  <!-- api -->
+  <rect x="110" y="410" width="280" height="120" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="120" y="430" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">api/ (接口封装)</text>
+  <line x1="110" y1="437" x2="390" y2="437" stroke="#000" stroke-width="1"/>
+  <text x="120" y="455" font-family="Arial, sans-serif" font-size="10" fill="#000">auth.js - 认证接口</text>
+  <text x="120" y="475" font-family="Arial, sans-serif" font-size="10" fill="#000">singer.js - 歌手接口</text>
+  <text x="120" y="495" font-family="Arial, sans-serif" font-size="10" fill="#000">review.js - 评价接口</text>
+  <text x="120" y="515" font-family="Arial, sans-serif" font-size="10" fill="#000">favorite.js / recommend.js</text>
+
+  <!-- utils -->
+  <rect x="420" y="410" width="280" height="120" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="430" y="430" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">utils/ (工具函数)</text>
+  <line x1="420" y1="437" x2="700" y2="437" stroke="#000" stroke-width="1"/>
+  <text x="430" y="455" font-family="Arial, sans-serif" font-size="10" fill="#000">request.js - Axios封装</text>
+  <text x="440" y="475" font-family="Arial, sans-serif" font-size="9" fill="#666">- 请求拦截器 (注入Token)</text>
+  <text x="440" y="490" font-family="Arial, sans-serif" font-size="9" fill="#666">- 响应拦截器 (401处理)</text>
+  <text x="440" y="505" font-family="Arial, sans-serif" font-size="9" fill="#666">- 错误统一处理</text>
+  <text x="440" y="520" font-family="Arial, sans-serif" font-size="9" fill="#666">- 基础URL配置</text>
+
+  <!-- 技术栈说明 -->
+  <rect x="50" y="575" width="700" height="1" fill="none"/>
+  <text x="60" y="590" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#000">技术栈: Vue.js 3 + Element Plus + Pinia + Vue Router + Axios + Vite</text>
+</svg>

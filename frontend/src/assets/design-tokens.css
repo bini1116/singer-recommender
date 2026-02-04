@@ -1,0 +1,327 @@
+/**
+ * 歌手推荐系统 - 设计令牌系统
+ * Neon Music Night 主题
+ */
+
+:root {
+  /* ========== 核心颜色 ========== */
+  
+  /* 背景色 - 深空系列 */
+  --color-bg-primary: #0A0F1A;
+  --color-bg-secondary: #0F172A;
+  --color-bg-elevated: #1E293B;
+  --color-bg-surface: rgba(255, 255, 255, 0.03);
+  --color-bg-glass: rgba(255, 255, 255, 0.08);
+  
+  /* 霓虹色 - 核心亮点 */
+  --color-neon-purple: #A855F7;
+  --color-neon-cyan: #22D3EE;
+  --color-neon-pink: #EC4899;
+  --color-neon-blue: #3B82F6;
+  --color-neon-green: #10B981;
+  --color-neon-orange: #F59E0B;
+  
+  /* 霓虹色 - 发光版本 */
+  --color-glow-purple: rgba(168, 85, 247, 0.5);
+  --color-glow-cyan: rgba(34, 211, 238, 0.5);
+  --color-glow-pink: rgba(236, 72, 153, 0.5);
+  
+  /* 文字色 */
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+  --color-text-disabled: #475569;
+  
+  /* ========== 渐变 ========== */
+  
+  /* 霓虹渐变 */
+  --gradient-neon-primary: linear-gradient(135deg, #A855F7 0%, #22D3EE 50%, #EC4899 100%);
+  --gradient-neon-purple-cyan: linear-gradient(135deg, #A855F7 0%, #22D3EE 100%);
+  --gradient-neon-cyan-pink: linear-gradient(135deg, #22D3EE 0%, #EC4899 100%);
+  --gradient-neon-pink-purple: linear-gradient(135deg, #EC4899 0%, #A855F7 100%);
+  
+  /* 背景渐变 */
+  --gradient-bg-radial: radial-gradient(ellipse at top, #1E293B 0%, #0A0F1A 50%, #0A0F1A 100%);
+  --gradient-bg-mesh: radial-gradient(at 40% 20%, rgba(168, 85, 247, 0.15) 0px, transparent 50%),
+                      radial-gradient(at 80% 0%, rgba(34, 211, 238, 0.1) 0px, transparent 50%),
+                      radial-gradient(at 0% 50%, rgba(236, 72, 153, 0.1) 0px, transparent 50%);
+  
+  /* 玻璃效果 */
+  --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --gradient-glass-border: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 100%);
+  
+  /* ========== 字体 ========== */
+  --font-display: 'Outfit', 'Source Han Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  /* 字体大小 */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  
+  /* ========== 间距 ========== */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  
+  /* ========== 圆角 ========== */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-full: 9999px;
+  
+  /* ========== 阴影 ========== */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.4);
+  --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.5);
+  
+  /* 霓虹发光阴影 */
+  --shadow-neon-purple: 0 0 20px var(--color-glow-purple), 0 0 40px var(--color-glow-purple);
+  --shadow-neon-cyan: 0 0 20px var(--color-glow-cyan), 0 0 40px var(--color-glow-cyan);
+  --shadow-neon-pink: 0 0 20px var(--color-glow-pink), 0 0 40px var(--color-glow-pink);
+  
+  /* ========== 动画时间 ========== */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --duration-slower: 700ms;
+  
+  /* 缓动函数 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  /* ========== 层级 ========== */
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-modal: 1200;
+  --z-popover: 1300;
+  --z-tooltip: 1400;
+}
+
+/* ========== 全局动画关键帧 ========== */
+
+/* 霓虹脉动 */
+@keyframes neon-pulse {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.8;
+    filter: brightness(1.2);
+  }
+}
+
+/* 霓虹呼吸 */
+@keyframes neon-breathe {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--color-glow-purple);
+  }
+  50% {
+    box-shadow: 0 0 40px var(--color-glow-purple), 0 0 60px var(--color-glow-cyan);
+  }
+}
+
+/* 悬浮效果 */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* 旋转光环 */
+@keyframes rotate-glow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 波纹扩散 */
+@keyframes ripple {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* 闪烁 */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* 星星闪烁 */
+@keyframes twinkle-star {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* 声波动画 */
+@keyframes soundwave {
+  0%, 100% {
+    height: 10%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+/* 渐入动画 */
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 缩放进入 */
+@keyframes scale-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 渐变动画 */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ========== 工具类 ========== */
+
+/* 玻璃拟态 */
+.glass {
+  background: var(--gradient-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 霓虹边框 */
+.neon-border {
+  position: relative;
+}
+
+.neon-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: var(--gradient-neon-primary);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.neon-border:hover::before {
+  opacity: 1;
+}
+
+/* 霓虹文字 */
+.text-neon {
+  background: var(--gradient-neon-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 霓虹发光 */
+.glow-purple {
+  box-shadow: var(--shadow-neon-purple);
+}
+
+.glow-cyan {
+  box-shadow: var(--shadow-neon-cyan);
+}
+
+.glow-pink {
+  box-shadow: var(--shadow-neon-pink);
+}
+
+/* 动画工具类 */
+.animate-pulse {
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* 噪点纹理 */
+.noise-texture {
+  position: relative;
+}
+
+.noise-texture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1;
+}

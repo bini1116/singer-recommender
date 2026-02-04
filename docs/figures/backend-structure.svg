@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 580">
+  <!-- 箭头定义 -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#000"/>
+    </marker>
+    <marker id="dependency" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#fff" stroke="#000" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <!-- 标题 -->
+  <text x="400" y="30" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#000">图3-4 后端项目结构图</text>
+  
+  <!-- 控制层 Controller (UML Package) -->
+  <rect x="60" y="55" width="680" height="105" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <rect x="60" y="55" width="200" height="20" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="160" y="70" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#000">«layer» Controller Layer</text>
+  
+  <rect x="80" y="90" width="140" height="55" fill="#fff" stroke="#000" stroke-width="1"/>
+  <rect x="80" y="90" width="140" height="18" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="150" y="104" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#000">AuthController</text>
+  <text x="90" y="124" font-family="Arial, sans-serif" font-size="9" fill="#000">+ login()</text>
+  <text x="90" y="138" font-family="Arial, sans-serif" font-size="9" fill="#000">+ register()</text>
+  
+  <rect x="240" y="90" width="140" height="55" fill="#fff" stroke="#000" stroke-width="1"/>
+  <rect x="240" y="90" width="140" height="18" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="310" y="104" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#000">SingerController</text>
+  <text x="250" y="124" font-family="Arial, sans-serif" font-size="9" fill="#000">+ list() + detail()</text>
+  <text x="250" y="138" font-family="Arial, sans-serif" font-size="9" fill="#000">+ create() + update()</text>
+  
+  <rect x="400" y="90" width="140" height="55" fill="#fff" stroke="#000" stroke-width="1"/>
+  <rect x="400" y="90" width="140" height="18" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="470" y="104" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#000">ReviewController</text>
+  <text x="410" y="124" font-family="Arial, sans-serif" font-size="9" fill="#000">+ add() + list()</text>
+  <text x="410" y="138" font-family="Arial, sans-serif" font-size="9" fill="#000">+ delete()</text>
+  
+  <rect x="560" y="90" width="160" height="55" fill="#fff" stroke="#000" stroke-width="1"/>
+  <rect x="560" y="90" width="160" height="18" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="640" y="104" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#000">FavoriteController</text>
+  <text x="570" y="124" font-family="Arial, sans-serif" font-size="9" fill="#000">+ toggle() + list()</text>
+  <text x="570" y="138" font-family="Arial, sans-serif" font-size="9" fill="#000">+ check()</text>
+  
+  <!-- 依赖箭头 -->
+  <path d="M 400 160 L 400 180" stroke="#000" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)"/>
+  
+  <!-- 业务层 Service (UML Package) -->
+  <rect x="60" y="185" width="680" height="105" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <rect x="60" y="185" width="180" height="20" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="150" y="200" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#000">«layer» Service Layer</text>
+  
+  <rect x="80" y="220" width="140" height="55" fill="#fff" stroke="#000" stroke-width="1"/>
+  <rect x="80" y="220" width="140" height="18" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="150" y="234" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#000">UserService</text>
+  <text x="90" y="254" font-family="Arial, sans-serif" font-size="9" fill="#000">+ findByUsername()</text>
+  <text x="90" y="268" font-family="Arial, sans-serif" font-size="9" fill="#000">+ save()</text>
+  
+  <rect x="240" y="220" width="140" height="55" fill="#fff" stroke="#000" stroke-width="1"/>
+  <rect x="240" y="220" width="140" height="18" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="310" y="234" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#000">SingerService</text>
+  <text x="250" y="254" font-family="Arial, sans-serif" font-size="9" fill="#000">+ page() + getById()</text>
+  <text x="250" y="268" font-family="Arial, sans-serif" font-size="9" fill="#000">+ save() + remove()</text>
+  
+  <rect x="400" y="220" width="140" height="55" fill="#fff" stroke="#000" stroke-width="1"/>
+  <rect x="400" y="220" width="140" height="18" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="470" y="234" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#000">ReviewService</text>
+  <text x="410" y="254" font-family="Arial, sans-serif" font-size="9" fill="#000">+ add() + list()</text>
+  <text x="410" y="268" font-family="Arial, sans-serif" font-size="9" fill="#000">+ updateAvgRating()</text>
+  
+  <rect x="560" y="220" width="160" height="55" fill="#fff" stroke="#000" stroke-width="1"/>
+  <rect x="560" y="220" width="160" height="18" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="640" y="234" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#000">RecommendService</text>
+  <text x="570" y="254" font-family="Arial, sans-serif" font-size="9" fill="#000">+ hotList()</text>
+  <text x="570" y="268" font-family="Arial, sans-serif" font-size="9" fill="#000">+ personalRecommend()</text>
+  
+  <!-- 依赖箭头 -->
+  <path d="M 400 290 L 400 315" stroke="#000" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)"/>
+  
+  <!-- 数据访问层 Mapper (UML Package) -->
+  <rect x="60" y="320" width="680" height="90" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <rect x="60" y="320" width="250" height="20" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="185" y="335" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#000">«layer» Mapper Layer (MyBatis-Plus)</text>
+  
+  <rect x="110" y="355" width="130" height="40" fill="#fff" stroke="#000" stroke-width="1"/>
+  <rect x="110" y="355" width="130" height="18" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="175" y="369" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#000">«interface» UserMapper</text>
+  <text x="120" y="388" font-family="Arial, sans-serif" font-size="9" fill="#000">extends BaseMapper</text>
+  
+  <rect x="260" y="355" width="140" height="40" fill="#fff" stroke="#000" stroke-width="1"/>
+  <rect x="260" y="355" width="140" height="18" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="330" y="369" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#000">«interface» SingerMapper</text>
+  <text x="270" y="388" font-family="Arial, sans-serif" font-size="9" fill="#000">extends BaseMapper</text>
+  
+  <rect x="420" y="355" width="140" height="40" fill="#fff" stroke="#000" stroke-width="1"/>
+  <rect x="420" y="355" width="140" height="18" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="490" y="369" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#000">«interface» ReviewMapper</text>
+  <text x="430" y="388" font-family="Arial, sans-serif" font-size="9" fill="#000">extends BaseMapper</text>
+  
+  <!-- 依赖箭头 -->
+  <path d="M 400 410 L 400 435" stroke="#000" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)"/>
+  
+  <!-- 数据库层 -->
+  <rect x="60" y="440" width="680" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="400" y="470" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">«database» MySQL 8.0</text>
+  
+  <!-- 横切关注点（左侧） -->
+  <rect x="20" y="55" width="25" height="355" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="32" y="235" font-family="Arial, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#000" transform="rotate(-90 32 235)">«aspect» 拦截器/异常处理</text>
+  
+  <!-- 横切关注点（右侧） -->
+  <rect x="755" y="55" width="25" height="355" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="767" y="235" font-family="Arial, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#000" transform="rotate(90 767 235)">«aspect» 日志/事务管理</text>
+  
+  <!-- 图例 -->
+  <rect x="60" y="510" width="680" height="50" fill="#fff" stroke="#000" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="75" y="530" font-family="Arial, sans-serif" font-size="9" fill="#000">图例: --▷ 依赖关系 | «layer» 分层包 | «interface» 接口 | «aspect» 横切关注点</text>
+  <text x="75" y="548" font-family="Arial, sans-serif" font-size="9" fill="#000">技术栈: SpringBoot 2.7 + MyBatis-Plus + MySQL 8.0 + JWT</text>
+</svg>
+
