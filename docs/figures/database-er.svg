@@ -1,90 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
-  <!-- 标题 -->
-  <text x="500" y="35" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#000">图3-2 数据库E-R图</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111" />
+    </marker>
+  </defs>
+  <rect width="1280" height="760" fill="#ffffff" />
+  <text x="640" y="40" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle" fill="#111111">图3-2 数据库E-R图</text>
 
-  <!-- User实体 -->
-  <rect x="50" y="100" width="220" height="220" fill="none" stroke="#000" stroke-width="2.5"/>
-  <text x="160" y="125" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000">User (用户)</text>
-  <line x1="50" y1="135" x2="270" y2="135" stroke="#000" stroke-width="2"/>
+  <rect x="80" y="120" width="240" height="170" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="80" y1="164" x2="320" y2="164" stroke="#111111" stroke-width="1.5"/>
+  <text x="98" y="150" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="98" dy="0">&lt;&lt;entity&gt;&gt; user</tspan></text>
+  <text x="98" y="192" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#111111"><tspan x="98" dy="0">id, username, password, email</tspan><tspan x="98" dy="22">avatar, role, status</tspan><tspan x="98" dy="22">create_time, update_time</tspan></text>
 
-  <text x="60" y="155" font-family="Arial, sans-serif" font-size="11" fill="#000">PK  id: BIGINT</text>
-  <text x="60" y="175" font-family="Arial, sans-serif" font-size="11" fill="#000">     username: VARCHAR(50)</text>
-  <text x="60" y="195" font-family="Arial, sans-serif" font-size="11" fill="#000">     password: VARCHAR(255)</text>
-  <text x="60" y="215" font-family="Arial, sans-serif" font-size="11" fill="#000">     email: VARCHAR(100)</text>
-  <text x="60" y="235" font-family="Arial, sans-serif" font-size="11" fill="#000">     avatar: VARCHAR(255)</text>
-  <text x="60" y="255" font-family="Arial, sans-serif" font-size="11" fill="#000">     role: VARCHAR(20)</text>
-  <text x="60" y="275" font-family="Arial, sans-serif" font-size="11" fill="#000">     status: TINYINT</text>
-  <text x="60" y="295" font-family="Arial, sans-serif" font-size="11" fill="#000">     create_time: DATETIME</text>
+  <rect x="950" y="120" width="270" height="230" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="950" y1="164" x2="1220" y2="164" stroke="#111111" stroke-width="1.5"/>
+  <text x="968" y="150" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="968" dy="0">&lt;&lt;entity&gt;&gt; singer</tspan></text>
+  <text x="968" y="192" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111"><tspan x="968" dy="0">id, name, genre, country</tspan><tspan x="968" dy="20">avatar, photo, description, birth_date</tspan><tspan x="968" dy="20">favorite_count, avg_rating, view_count</tspan><tspan x="968" dy="20">netease_url, netease_id</tspan><tspan x="968" dy="20">albums, songs, status</tspan></text>
 
-  <!-- Singer实体 -->
-  <rect x="730" y="100" width="220" height="340" fill="none" stroke="#000" stroke-width="2.5"/>
-  <text x="840" y="125" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000">Singer (歌手)</text>
-  <line x1="730" y1="135" x2="950" y2="135" stroke="#000" stroke-width="2"/>
+  <rect x="360" y="420" width="280" height="150" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="360" y1="464" x2="640" y2="464" stroke="#111111" stroke-width="1.5"/>
+  <text x="378" y="450" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="378" dy="0">&lt;&lt;entity&gt;&gt; review</tspan></text>
+  <text x="378" y="492" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111"><tspan x="378" dy="0">id, user_id, singer_id</tspan><tspan x="378" dy="20">rating, content, status</tspan><tspan x="378" dy="20">唯一键：(user_id, singer_id)</tspan></text>
 
-  <text x="740" y="155" font-family="Arial, sans-serif" font-size="11" fill="#000">PK  id: BIGINT</text>
-  <text x="740" y="175" font-family="Arial, sans-serif" font-size="11" fill="#000">     name: VARCHAR(100)</text>
-  <text x="740" y="195" font-family="Arial, sans-serif" font-size="11" fill="#000">     avatar: VARCHAR(255)</text>
-  <text x="740" y="215" font-family="Arial, sans-serif" font-size="11" fill="#000">     photo: VARCHAR(255)</text>
-  <text x="740" y="235" font-family="Arial, sans-serif" font-size="11" fill="#000">     genre: VARCHAR(50)</text>
-  <text x="740" y="255" font-family="Arial, sans-serif" font-size="11" fill="#000">     country: VARCHAR(50)</text>
-  <text x="740" y="275" font-family="Arial, sans-serif" font-size="11" fill="#000">     description: TEXT</text>
-  <text x="740" y="295" font-family="Arial, sans-serif" font-size="11" fill="#000">     birth_date: DATE</text>
-  <text x="740" y="315" font-family="Arial, sans-serif" font-size="11" fill="#000">     view_count: INT</text>
-  <text x="740" y="335" font-family="Arial, sans-serif" font-size="11" fill="#000">     favorite_count: INT</text>
-  <text x="740" y="355" font-family="Arial, sans-serif" font-size="11" fill="#000">     avg_rating: DECIMAL(3,2)</text>
-  <text x="740" y="375" font-family="Arial, sans-serif" font-size="11" fill="#000">     netease_id: VARCHAR(50)</text>
-  <text x="740" y="395" font-family="Arial, sans-serif" font-size="11" fill="#000">     albums: TEXT (JSON)</text>
-  <text x="740" y="415" font-family="Arial, sans-serif" font-size="11" fill="#000">     status: TINYINT</text>
+  <rect x="700" y="420" width="280" height="150" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="700" y1="464" x2="980" y2="464" stroke="#111111" stroke-width="1.5"/>
+  <text x="718" y="450" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="718" dy="0">&lt;&lt;entity&gt;&gt; favorite</tspan></text>
+  <text x="718" y="492" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111"><tspan x="718" dy="0">id, user_id, singer_id</tspan><tspan x="718" dy="20">create_time</tspan><tspan x="718" dy="20">唯一键：(user_id, singer_id)</tspan></text>
 
-  <!-- Review实体 -->
-  <rect x="350" y="520" width="220" height="180" fill="none" stroke="#000" stroke-width="2.5"/>
-  <text x="460" y="545" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000">Review (评价)</text>
-  <line x1="350" y1="555" x2="570" y2="555" stroke="#000" stroke-width="2"/>
+  <rect x="80" y="500" width="240" height="160" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="80" y1="544" x2="320" y2="544" stroke="#111111" stroke-width="1.5"/>
+  <text x="98" y="530" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="98" dy="0">&lt;&lt;entity&gt;&gt; track</tspan></text>
+  <text x="98" y="572" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111"><tspan x="98" dy="0">歌曲基本信息</tspan><tspan x="98" dy="20">tempo, energy, danceability</tspan><tspan x="98" dy="20">valence, acousticness 等</tspan></text>
 
-  <text x="360" y="575" font-family="Arial, sans-serif" font-size="11" fill="#000">PK  id: BIGINT</text>
-  <text x="360" y="595" font-family="Arial, sans-serif" font-size="11" fill="#000">FK  user_id: BIGINT</text>
-  <text x="360" y="615" font-family="Arial, sans-serif" font-size="11" fill="#000">FK  singer_id: BIGINT</text>
-  <text x="360" y="635" font-family="Arial, sans-serif" font-size="11" fill="#000">     rating: INT(1-5)</text>
-  <text x="360" y="655" font-family="Arial, sans-serif" font-size="11" fill="#000">     content: TEXT</text>
-  <text x="360" y="675" font-family="Arial, sans-serif" font-size="11" fill="#000">     status: TINYINT</text>
-
-  <!-- Favorite实体 -->
-  <rect x="50" y="520" width="220" height="140" fill="none" stroke="#000" stroke-width="2.5"/>
-  <text x="160" y="545" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000">Favorite (收藏)</text>
-  <line x1="50" y1="555" x2="270" y2="555" stroke="#000" stroke-width="2"/>
-
-  <text x="60" y="575" font-family="Arial, sans-serif" font-size="11" fill="#000">PK  id: BIGINT</text>
-  <text x="60" y="595" font-family="Arial, sans-serif" font-size="11" fill="#000">FK  user_id: BIGINT</text>
-  <text x="60" y="615" font-family="Arial, sans-serif" font-size="11" fill="#000">FK  singer_id: BIGINT</text>
-  <text x="60" y="635" font-family="Arial, sans-serif" font-size="11" fill="#000">     create_time: DATETIME</text>
-
-  <!-- User到Review的关系 -->
-  <path d="M 160 320 L 160 450 L 410 450 L 410 520" stroke="#000" stroke-width="2" fill="none"/>
-  <text x="170" y="380" font-family="Arial, sans-serif" font-size="12" fill="#000">1</text>
-  <text x="420" y="510" font-family="Arial, sans-serif" font-size="12" fill="#000">N</text>
-  <text x="260" y="445" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">评价</text>
-
-  <!-- User到Favorite的关系 -->
-  <path d="M 160 320 L 160 520" stroke="#000" stroke-width="2" fill="none"/>
-  <text x="130" y="400" font-family="Arial, sans-serif" font-size="12" fill="#000">1</text>
-  <text x="130" y="510" font-family="Arial, sans-serif" font-size="12" fill="#000">N</text>
-  <text x="175" y="420" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">收藏</text>
-
-  <!-- Singer到Review的关系 -->
-  <path d="M 840 440 L 840 480 L 510 480 L 510 520" stroke="#000" stroke-width="2" fill="none"/>
-  <text x="850" y="460" font-family="Arial, sans-serif" font-size="12" fill="#000">1</text>
-  <text x="520" y="510" font-family="Arial, sans-serif" font-size="12" fill="#000">N</text>
-  <text x="650" y="475" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">被评价</text>
-
-  <!-- Singer到Favorite的关系 -->
-  <path d="M 730 280 L 320 280 L 320 590 L 270 590" stroke="#000" stroke-width="2" fill="none"/>
-  <text x="700" y="275" font-family="Arial, sans-serif" font-size="12" fill="#000">1</text>
-  <text x="280" y="585" font-family="Arial, sans-serif" font-size="12" fill="#000">N</text>
-  <text x="500" y="275" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">被收藏</text>
-
-  <!-- 约束说明 -->
-  <rect x="50" y="730" width="900" height="50" fill="none" stroke="#666" stroke-width="1" stroke-dasharray="5,5"/>
-  <text x="60" y="750" font-family="Arial, sans-serif" font-size="11" fill="#666">唯一性约束: Review表(user_id, singer_id)组合唯一 | Favorite表(user_id, singer_id)组合唯一</text>
-  <text x="60" y="768" font-family="Arial, sans-serif" font-size="11" fill="#666">说明: PK=主键(Primary Key) | FK=外键(Foreign Key) | 1:N=一对多关系</text>
+  <rect x="950" y="500" width="270" height="140" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="950" y1="540" x2="1220" y2="540" stroke="#111111" stroke-width="1.5"/>
+  <text x="968" y="530" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#111111"><tspan x="968" dy="0">&lt;&lt;entity&gt;&gt; user_music_preference</tspan></text>
+  <text x="968" y="568" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111"><tspan x="968" dy="0">平均音频特征值</tspan><tspan x="968" dy="20">favorite_genres</tspan><tspan x="968" dy="20">当前为预留结构</tspan></text>
+<line x1="320" y1="205" x2="380" y2="460" stroke="#111111" stroke-width="3"  marker-end="url(#arrow)" />
+<line x1="320" y1="205" x2="690" y2="460" stroke="#111111" stroke-width="3"  marker-end="url(#arrow)" />
+<line x1="980" y1="225" x2="640" y2="460" stroke="#111111" stroke-width="3"  marker-end="url(#arrow)" />
+<line x1="980" y1="225" x2="950" y2="470" stroke="#111111" stroke-width="3"  marker-end="url(#arrow)" />
+<line x1="320" y1="570" x2="980" y2="570" stroke="#111111" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#arrow)" />
+<text x="470" y="390" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#111111">1:N</text>
+<text x="760" y="390" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#111111">1:N</text>
+<text x="650" y="548" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#111111">歌曲推荐实验链路</text>
 </svg>

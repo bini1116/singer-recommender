@@ -76,3 +76,7 @@ recommend:
   diversify:
     max-per-genre: 3
 
+external:
+  lastfm:
+    api-key: ${LASTFM_API_KEY:}
+

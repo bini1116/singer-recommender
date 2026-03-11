@@ -27,6 +27,7 @@ public class WebConfig implements WebMvcConfigurer {
                         // 认证相关
                         "/api/auth/register",
                         "/api/auth/login",
+                        "/api/auth/refresh",
                         
                         // 歌手相关（只读操作不需要登录）
                         "/api/singers",              // GET 歌手列表
@@ -50,4 +51,3 @@ public class WebConfig implements WebMvcConfigurer {
     }
     
 }
-

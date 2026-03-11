@@ -1,89 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
-  <!-- 箭头定义 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760">
   <defs>
-    <marker id="arrowblack" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-      <polygon points="0 0, 10 3, 0 6" fill="#000"/>
-    </marker>
-    <marker id="inheritance" markerWidth="12" markerHeight="12" refX="0" refY="5" orient="auto">
-      <polygon points="0 0, 0 10, 10 5" fill="#fff" stroke="#000" stroke-width="1"/>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111" />
     </marker>
   </defs>
+  <rect width="1280" height="760" fill="#ffffff" />
+  <text x="640" y="40" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle" fill="#111111">图4-2 权限模型图</text>
 
-  <!-- 标题 -->
-  <text x="400" y="30" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#000">图4-2 权限模型图</text>
-  
-  <!-- 外框 (UML Package) -->
-  <rect x="50" y="50" width="700" height="420" fill="#fff" stroke="#000" stroke-width="2"/>
-  <rect x="50" y="50" width="180" height="25" fill="#fff" stroke="#000" stroke-width="2"/>
-  <text x="140" y="68" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#000">RBAC 权限模型</text>
-  
-  <!-- 访客 (UML Class) -->
-  <rect x="70" y="95" width="190" height="200" fill="#fff" stroke="#000" stroke-width="1.5"/>
-  <rect x="70" y="95" width="190" height="25" fill="#fff" stroke="#000" stroke-width="1.5"/>
-  <text x="165" y="113" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">«role» 访客</text>
-  <line x1="70" y1="145" x2="260" y2="145" stroke="#000" stroke-width="1"/>
-  <text x="80" y="135" font-family="Arial, sans-serif" font-size="10" fill="#000">requireAuth: false</text>
-  <text x="80" y="165" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 浏览歌手列表()</text>
-  <text x="80" y="182" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 查看歌手详情()</text>
-  <text x="80" y="199" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 搜索歌手()</text>
-  <text x="80" y="216" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 查看评价列表()</text>
-  <line x1="70" y1="225" x2="260" y2="225" stroke="#000" stroke-width="1" stroke-dasharray="3,2"/>
-  <text x="80" y="245" font-family="Arial, sans-serif" font-size="9" fill="#000">- 收藏歌手() «forbidden»</text>
-  <text x="80" y="262" font-family="Arial, sans-serif" font-size="9" fill="#000">- 评价歌手() «forbidden»</text>
-  <text x="80" y="279" font-family="Arial, sans-serif" font-size="9" fill="#000">- 管理歌手() «forbidden»</text>
-  
-  <!-- 普通用户 (UML Class) -->
-  <rect x="305" y="95" width="190" height="200" fill="#fff" stroke="#000" stroke-width="1.5"/>
-  <rect x="305" y="95" width="190" height="25" fill="#fff" stroke="#000" stroke-width="1.5"/>
-  <text x="400" y="113" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">«role» 普通用户</text>
-  <line x1="305" y1="145" x2="495" y2="145" stroke="#000" stroke-width="1"/>
-  <text x="315" y="135" font-family="Arial, sans-serif" font-size="10" fill="#000">requireAuth: true, role: USER</text>
-  <text x="315" y="165" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 收藏歌手()</text>
-  <text x="315" y="182" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 取消收藏()</text>
-  <text x="315" y="199" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 评价歌手()</text>
-  <text x="315" y="216" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 查看我的收藏()</text>
-  <text x="315" y="233" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 查看我的评价()</text>
-  <text x="315" y="250" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 个性化推荐()</text>
-  <line x1="305" y1="260" x2="495" y2="260" stroke="#000" stroke-width="1" stroke-dasharray="3,2"/>
-  <text x="315" y="280" font-family="Arial, sans-serif" font-size="9" fill="#000">- 管理歌手() «forbidden»</text>
-  
-  <!-- 管理员 (UML Class) -->
-  <rect x="540" y="95" width="190" height="200" fill="#fff" stroke="#000" stroke-width="1.5"/>
-  <rect x="540" y="95" width="190" height="25" fill="#fff" stroke="#000" stroke-width="1.5"/>
-  <text x="635" y="113" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">«role» 管理员</text>
-  <line x1="540" y1="145" x2="730" y2="145" stroke="#000" stroke-width="1"/>
-  <text x="550" y="135" font-family="Arial, sans-serif" font-size="10" fill="#000">requireAuth: true, role: ADMIN</text>
-  <text x="550" y="165" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 添加歌手()</text>
-  <text x="550" y="182" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 编辑歌手信息()</text>
-  <text x="550" y="199" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 删除歌手()</text>
-  <text x="550" y="216" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 删除任何评价()</text>
-  <text x="550" y="233" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 管理用户()</text>
-  <text x="550" y="250" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 查看统计数据()</text>
-  <text x="550" y="267" font-family="Arial, sans-serif" font-size="10" fill="#000">+ 访问管理后台()</text>
-  
-  <!-- 继承关系箭头 -->
-  <line x1="260" y1="195" x2="305" y2="195" stroke="#000" stroke-width="1.5" marker-end="url(#inheritance)"/>
-  <line x1="495" y1="195" x2="540" y2="195" stroke="#000" stroke-width="1.5" marker-end="url(#inheritance)"/>
-  
-  <!-- 鉴权机制说明 (UML Note) -->
-  <polygon points="70,320 70,400 350,400 350,330 340,320" fill="#fff" stroke="#000" stroke-width="1"/>
-  <polygon points="340,320 350,330 340,330" fill="#fff" stroke="#000" stroke-width="1"/>
-  <text x="85" y="340" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#000">«鉴权机制»</text>
-  <text x="85" y="358" font-family="Arial, sans-serif" font-size="9" fill="#000">前端: Vue Router 路由守卫 (beforeEach)</text>
-  <text x="85" y="373" font-family="Arial, sans-serif" font-size="9" fill="#000">后端: AuthInterceptor 拦截器</text>
-  <text x="85" y="388" font-family="Arial, sans-serif" font-size="9" fill="#000">令牌: JWT (HS256, 7天有效期)</text>
-  
-  <!-- 约束说明 -->
-  <polygon points="380,320 380,400 730,400 730,330 720,320" fill="#fff" stroke="#000" stroke-width="1"/>
-  <polygon points="720,320 730,330 720,330" fill="#fff" stroke="#000" stroke-width="1"/>
-  <text x="395" y="340" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#000">«约束»</text>
-  <text x="395" y="358" font-family="Arial, sans-serif" font-size="9" fill="#000">唯一性: 单用户对单歌手仅能评价/收藏一次</text>
-  <text x="395" y="373" font-family="Arial, sans-serif" font-size="9" fill="#000">软删除: status字段标记删除状态</text>
-  <text x="395" y="388" font-family="Arial, sans-serif" font-size="9" fill="#000">密码加密: BCrypt 单向哈希</text>
-  
-  <!-- 图例 -->
-  <rect x="70" y="420" width="660" height="40" fill="#fff" stroke="#000" stroke-width="1" stroke-dasharray="4,2"/>
-  <text x="85" y="445" font-family="Arial, sans-serif" font-size="9" fill="#000">图例: ──▷ 泛化(继承) | + 公开方法 | - 禁止方法 | «stereotype» 构造型</text>
+  <rect x="90" y="120" width="300" height="470" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="90" y1="164" x2="390" y2="164" stroke="#111111" stroke-width="1.5"/>
+  <text x="108" y="150" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="108" dy="0">&lt;&lt;role&gt;&gt; 访客</tspan></text>
+  <text x="108" y="192" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#111111"><tspan x="108" dy="0">首页、歌手列表、歌手详情</tspan><tspan x="108" dy="22">音乐推荐实验页</tspan><tspan x="108" dy="22">不能访问 /recommend、/profile、/admin</tspan></text>
+
+  <rect x="490" y="120" width="300" height="470" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="490" y1="164" x2="790" y2="164" stroke="#111111" stroke-width="1.5"/>
+  <text x="508" y="150" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="508" dy="0">&lt;&lt;role&gt;&gt; 注册用户</tspan></text>
+  <text x="508" y="192" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#111111"><tspan x="508" dy="0">收藏、评论、偏好设置</tspan><tspan x="508" dy="22">个性化推荐、混合推荐</tspan><tspan x="508" dy="22">个人资料与密码修改</tspan><tspan x="508" dy="22">前端依赖 requireAuth，后端依赖 AuthIntercepto</tspan><tspan x="508" dy="22">r</tspan></text>
+
+  <rect x="890" y="120" width="300" height="470" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="890" y1="164" x2="1190" y2="164" stroke="#111111" stroke-width="1.5"/>
+  <text x="908" y="150" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="908" dy="0">&lt;&lt;role&gt;&gt; 管理员</tspan></text>
+  <text x="908" y="192" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#111111"><tspan x="908" dy="0">用户状态管理</tspan><tspan x="908" dy="22">评论审核</tspan><tspan x="908" dy="22">歌手维护</tspan><tspan x="908" dy="22">推荐配置、日志、批量刷新</tspan><tspan x="908" dy="22">歌手资料同步与批量导入</tspan></text>
+<line x1="390" y1="355" x2="490" y2="355" stroke="#111111" stroke-width="3"  marker-end="url(#arrow)" />
+<line x1="790" y1="355" x2="890" y2="355" stroke="#111111" stroke-width="3"  marker-end="url(#arrow)" />
+
+  <rect x="360" y="640" width="560" height="70" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="360" y1="684" x2="920" y2="684" stroke="#111111" stroke-width="1.5"/>
+  <text x="378" y="670" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="378" dy="0">&lt;&lt;constraint&gt;&gt; 权限边界</tspan></text>
+  <text x="378" y="712" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#111111"><tspan x="378" dy="0">前端路由守卫负责提示与跳转，后端请求属性校验负责最终收口</tspan></text>
 </svg>
-

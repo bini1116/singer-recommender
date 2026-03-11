@@ -6,37 +6,50 @@ import com.singer.entity.Track;
 import com.singer.mapper.TrackMapper;
 import com.singer.service.MusicRecommendService;
 import com.singer.vo.TrackRecommendVO;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
+@Slf4j
 public class MusicRecommendServiceImpl extends ServiceImpl<TrackMapper, Track> implements MusicRecommendService {
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
 
     @Override
     public List<TrackRecommendVO> recommendByAudioFeatures(Long trackId, Integer limit) {
+        if (!isTrackTableReady()) {
+            return Collections.emptyList();
+        }
+
+        int resultLimit = normalizeLimit(limit, 10);
+
         // 1. 获取目标歌曲
-        Track target = this.getById(trackId);
+        Track target = queryTrackById(trackId);
         if (target == null) {
             return Collections.emptyList();
         }
         
         // 2. 获取候选集 (为了性能，先限制同流派或随机采样)
         // 这里简单起见，取同流派的 Top 1000 热门歌曲作为候选
-        List<Track> candidates = this.list(new LambdaQueryWrapper<Track>()
+        List<Track> candidates = queryTracks(new LambdaQueryWrapper<Track>()
                 .eq(Track::getGenre, target.getGenre())
                 .ne(Track::getId, target.getId()) // 排除自己
                 .orderByDesc(Track::getPopularity)
-                .last("LIMIT 1000"));
+                .last("LIMIT 1000"), "按音频特征查询同流派候选集");
                 
         // 如果同流派太少，补充一些全库热门
         if (candidates.size() < 100) {
-            List<Track> globalHot = this.list(new LambdaQueryWrapper<Track>()
+            List<Track> globalHot = queryTracks(new LambdaQueryWrapper<Track>()
                 .ne(Track::getId, target.getId())
                 .orderByDesc(Track::getPopularity)
-                .last("LIMIT 200"));
+                .last("LIMIT 200"), "按音频特征查询全站热门候选集");
             candidates.addAll(globalHot);
         }
         
@@ -53,7 +66,7 @@ public class MusicRecommendServiceImpl extends ServiceImpl<TrackMapper, Track> i
             vo.setRecommendReason("听感相似度 " + String.format("%.0f%%", similarity * 100));
             
             pq.offer(vo);
-            if (pq.size() > limit) {
+            if (pq.size() > resultLimit) {
                 pq.poll();
             }
         }
@@ -66,6 +79,11 @@ public class MusicRecommendServiceImpl extends ServiceImpl<TrackMapper, Track> i
 
     @Override
     public List<TrackRecommendVO> recommendByScenario(String scenario, Integer limit) {
+        if (!isTrackTableReady()) {
+            return Collections.emptyList();
+        }
+
+        int resultLimit = normalizeLimit(limit, 12);
         LambdaQueryWrapper<Track> wrapper = new LambdaQueryWrapper<>();
         String reason = "";
         
@@ -96,11 +114,11 @@ public class MusicRecommendServiceImpl extends ServiceImpl<TrackMapper, Track> i
                 reason = "舒缓助眠";
                 break;
             default:
-                return getRandomRecommendation(limit);
+                return getRandomRecommendation(resultLimit);
         }
         
-        wrapper.last("LIMIT " + limit);
-        List<Track> tracks = this.list(wrapper);
+        wrapper.last("LIMIT " + resultLimit);
+        List<Track> tracks = queryTracks(wrapper, "按场景推荐歌曲");
         
         String finalReason = reason;
         return tracks.stream().map(t -> {
@@ -114,15 +132,21 @@ public class MusicRecommendServiceImpl extends ServiceImpl<TrackMapper, Track> i
 
     @Override
     public List<TrackRecommendVO> getRandomRecommendation(Integer limit) {
+        if (!isTrackTableReady()) {
+            return Collections.emptyList();
+        }
+
+        int resultLimit = normalizeLimit(limit, 12);
+
         // 随机获取热门歌曲
-        List<Track> tracks = this.list(new LambdaQueryWrapper<Track>()
+        List<Track> tracks = queryTracks(new LambdaQueryWrapper<Track>()
                 .orderByDesc(Track::getPopularity)
-                .last("LIMIT 100")); // 取前100乱序
+                .last("LIMIT 100"), "随机获取热门歌曲"); // 取前100乱序
         
         Collections.shuffle(tracks);
         
         return tracks.stream()
-                .limit(limit)
+                .limit(resultLimit)
                 .map(t -> {
                     TrackRecommendVO vo = new TrackRecommendVO();
                     BeanUtils.copyProperties(t, vo);
@@ -131,6 +155,41 @@ public class MusicRecommendServiceImpl extends ServiceImpl<TrackMapper, Track> i
                     return vo;
                 })
                 .collect(Collectors.toList());
+    }
+
+    private int normalizeLimit(Integer limit, int fallback) {
+        return limit != null && limit > 0 ? limit : fallback;
+    }
+
+    private boolean isTrackTableReady() {
+        try {
+            Integer count = jdbcTemplate.queryForObject(
+                    "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'track'",
+                    Integer.class
+            );
+            return count != null && count > 0;
+        } catch (RuntimeException e) {
+            log.warn("检查音乐推荐数据表失败，已降级为空结果", e);
+            return false;
+        }
+    }
+
+    private Track queryTrackById(Long trackId) {
+        try {
+            return this.getById(trackId);
+        } catch (RuntimeException e) {
+            log.warn("查询目标歌曲失败，trackId={}", trackId, e);
+            return null;
+        }
+    }
+
+    private List<Track> queryTracks(LambdaQueryWrapper<Track> wrapper, String context) {
+        try {
+            return this.list(wrapper);
+        } catch (RuntimeException e) {
+            log.warn("音乐推荐查询失败，context={}", context, e);
+            return Collections.emptyList();
+        }
     }
     
     /**

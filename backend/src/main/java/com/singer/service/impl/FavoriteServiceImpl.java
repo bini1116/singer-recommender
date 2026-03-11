@@ -121,7 +121,7 @@ public class FavoriteServiceImpl implements FavoriteService {
         Singer singer = singerMapper.selectById(favorite.getSingerId());
         if (singer != null) {
             vo.setSingerName(singer.getName());
-            vo.setSingerPhoto(singer.getPhoto());
+            vo.setSingerPhoto(singer.getPhoto() != null ? singer.getPhoto() : singer.getAvatar());
             vo.setSingerGenre(singer.getGenre());
             vo.setSingerAvgRating(singer.getAvgRating() != null ? singer.getAvgRating().doubleValue() : 0.0);
         }
@@ -141,4 +141,3 @@ public class FavoriteServiceImpl implements FavoriteService {
         }
     }
 }
-

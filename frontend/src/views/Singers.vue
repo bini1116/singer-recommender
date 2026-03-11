@@ -7,11 +7,12 @@
             v-model="queryParams.keyword"
             placeholder="搜索歌手名称"
             clearable
-            @clear="handleSearch"
-            @keyup.enter="handleSearch"
+            @clear="handleFilterSearch"
+            @input="handleKeywordInput"
+            @keyup.enter="handleFilterSearch"
           >
             <template #append>
-              <el-button :icon="Search" @click="handleSearch" />
+              <el-button :icon="Search" @click="handleFilterSearch" />
             </template>
           </el-input>
         </el-form-item>
@@ -21,7 +22,7 @@
             v-model="queryParams.genre"
             placeholder="选择流派"
             clearable
-            @change="handleSearch"
+            @change="handleFilterSearch"
           >
             <el-option label="全部" value="" />
             <el-option label="流行" value="流行" />
@@ -35,7 +36,7 @@
         </el-form-item>
 
         <el-form-item label="排序">
-          <el-select v-model="queryParams.sortBy" @change="handleSearch">
+          <el-select v-model="queryParams.sortBy" @change="handleFilterSearch">
             <el-option label="评分最高" value="rating" />
             <el-option label="收藏最多" value="favorite" />
             <el-option label="浏览最多" value="view" />
@@ -107,15 +108,15 @@
         :page-sizes="[12, 24, 36, 48]"
         :total="total"
         layout="total, sizes, prev, pager, next, jumper"
-        @size-change="handleSearch"
-        @current-change="handleSearch"
+        @size-change="handleSizeChange"
+        @current-change="handlePageChange"
       />
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { getSingers } from '@/api/singer'
 import { Search, Picture, View, Star } from '@element-plus/icons-vue'
@@ -124,6 +125,7 @@ const router = useRouter()
 const loading = ref(false)
 const singers = ref([])
 const total = ref(0)
+let keywordTimer = null
 
 const getAvatarUrl = (url) => {
   if (!url) return ''
@@ -162,8 +164,35 @@ const loadSingers = async () => {
   }
 }
 
-// 搜索
-const handleSearch = () => {
+const executeSearch = (resetPage = true) => {
+  if (resetPage) {
+    queryParams.page = 1
+  }
+  loadSingers()
+}
+
+const handleKeywordInput = () => {
+  if (keywordTimer) {
+    clearTimeout(keywordTimer)
+  }
+  keywordTimer = setTimeout(() => {
+    executeSearch(true)
+  }, 350)
+}
+
+const handleFilterSearch = () => {
+  if (keywordTimer) {
+    clearTimeout(keywordTimer)
+    keywordTimer = null
+  }
+  executeSearch(true)
+}
+
+const handlePageChange = () => {
+  loadSingers()
+}
+
+const handleSizeChange = () => {
   queryParams.page = 1
   loadSingers()
 }
@@ -175,6 +204,12 @@ const goToDetail = (id) => {
 
 onMounted(() => {
   loadSingers()
+})
+
+onBeforeUnmount(() => {
+  if (keywordTimer) {
+    clearTimeout(keywordTimer)
+  }
 })
 </script>
 

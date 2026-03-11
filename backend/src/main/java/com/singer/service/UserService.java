@@ -2,7 +2,11 @@ package com.singer.service;
 
 import com.singer.dto.LoginDTO;
 import com.singer.dto.RegisterDTO;
+import com.singer.dto.UpdatePasswordDTO;
+import com.singer.dto.UpdateUserProfileDTO;
 import com.singer.vo.LoginVO;
+import com.singer.common.PageInfo;
+import com.singer.vo.AdminStatsVO;
 import com.singer.vo.UserVO;
 
 /**
@@ -36,6 +40,36 @@ public interface UserService {
      * @return 用户信息
      */
     UserVO getUserById(Long userId);
+
+    /**
+     * 刷新Token
+     */
+    LoginVO refreshToken(String token);
+
+    /**
+     * 更新当前用户资料
+     */
+    UserVO updateProfile(Long userId, UpdateUserProfileDTO profileDTO);
+
+    /**
+     * 更新当前用户密码
+     */
+    void updatePassword(Long userId, UpdatePasswordDTO passwordDTO);
+
+    /**
+     * 分页查询用户
+     */
+    PageInfo<UserVO> getUsers(Integer page, Integer size, String keyword);
+
+    /**
+     * 更新用户状态
+     */
+    void updateUserStatus(Long adminUserId, Long targetUserId, Integer status);
+
+    /**
+     * 获取管理后台统计
+     */
+    AdminStatsVO getAdminStatistics();
     
 }
 

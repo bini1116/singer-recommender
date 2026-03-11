@@ -24,3 +24,4 @@ backend/uploads/
 
 # Docker
 **/docker-compose.override.yml
+backup/

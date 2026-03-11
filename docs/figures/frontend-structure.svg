@@ -1,72 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-  <!-- 标题 -->
-  <text x="400" y="35" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#000">图3-3 前端项目结构图</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111" />
+    </marker>
+  </defs>
+  <rect width="1280" height="760" fill="#ffffff" />
+  <text x="640" y="40" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle" fill="#111111">图3-3 前端项目结构图</text>
 
-  <!-- 根目录 -->
-  <rect x="50" y="70" width="700" height="500" fill="none" stroke="#000" stroke-width="2.5"/>
-  <text x="70" y="95" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#000">frontend/</text>
+  <rect x="70" y="90" width="1160" height="620" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="70" y1="134" x2="1230" y2="134" stroke="#111111" stroke-width="1.5"/>
+  <text x="88" y="120" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="88" dy="0">&lt;&lt;package&gt;&gt; frontend/src</tspan></text>
+  
 
-  <!-- src目录 -->
-  <rect x="80" y="110" width="650" height="440" fill="none" stroke="#000" stroke-width="2"/>
-  <text x="100" y="135" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#000">src/</text>
+  <rect x="110" y="150" width="300" height="210" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="110" y1="194" x2="410" y2="194" stroke="#111111" stroke-width="1.5"/>
+  <text x="128" y="180" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="128" dy="0">&lt;&lt;package&gt;&gt; views/</tspan></text>
+  <text x="128" y="222" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111"><tspan x="128" dy="0">Layout.vue</tspan><tspan x="128" dy="20">Home.vue</tspan><tspan x="128" dy="20">Singers.vue</tspan><tspan x="128" dy="20">SingerDetail.vue</tspan><tspan x="128" dy="20">Recommend.vue</tspan><tspan x="128" dy="20">MusicRecommend.vue</tspan><tspan x="128" dy="20">PreferenceSetup.vue</tspan><tspan x="128" dy="20">Profile.vue</tspan><tspan x="128" dy="20">Admin.vue</tspan><tspan x="128" dy="20">Login.vue 等</tspan></text>
 
-  <!-- views -->
-  <rect x="110" y="150" width="280" height="120" fill="none" stroke="#000" stroke-width="1.5"/>
-  <text x="120" y="170" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">views/ (页面组件)</text>
-  <line x1="110" y1="177" x2="390" y2="177" stroke="#000" stroke-width="1"/>
-  <text x="120" y="195" font-family="Arial, sans-serif" font-size="10" fill="#000">Home.vue - 首页</text>
-  <text x="120" y="215" font-family="Arial, sans-serif" font-size="10" fill="#000">Singers.vue - 歌手列表</text>
-  <text x="120" y="235" font-family="Arial, sans-serif" font-size="10" fill="#000">SingerDetail.vue - 歌手详情</text>
-  <text x="120" y="255" font-family="Arial, sans-serif" font-size="10" fill="#000">Profile.vue - 个人中心</text>
+  <rect x="450" y="150" width="300" height="150" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="450" y1="194" x2="750" y2="194" stroke="#111111" stroke-width="1.5"/>
+  <text x="468" y="180" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="468" dy="0">&lt;&lt;package&gt;&gt; components/</tspan></text>
+  <text x="468" y="222" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111"><tspan x="468" dy="0">HomeFloatingDeck.vue</tspan><tspan x="468" dy="20">AdminRecommendCenter.vue</tspan><tspan x="468" dy="20">AdminSingerSyncCenter.vue</tspan></text>
 
-  <!-- components -->
-  <rect x="420" y="150" width="280" height="120" fill="none" stroke="#000" stroke-width="1.5"/>
-  <text x="430" y="170" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">components/ (复用组件)</text>
-  <line x1="420" y1="177" x2="700" y2="177" stroke="#000" stroke-width="1"/>
-  <text x="430" y="195" font-family="Arial, sans-serif" font-size="10" fill="#000">LoginDialog.vue - 登录对话框</text>
-  <text x="430" y="215" font-family="Arial, sans-serif" font-size="10" fill="#000">SingerCard.vue - 歌手卡片</text>
-  <text x="430" y="235" font-family="Arial, sans-serif" font-size="10" fill="#000">ReviewList.vue - 评价列表</text>
-  <text x="430" y="255" font-family="Arial, sans-serif" font-size="10" fill="#000">RatingDialog.vue - 评分对话框</text>
+  <rect x="790" y="150" width="300" height="190" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="790" y1="194" x2="1090" y2="194" stroke="#111111" stroke-width="1.5"/>
+  <text x="808" y="180" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="808" dy="0">&lt;&lt;package&gt;&gt; api/</tspan></text>
+  <text x="808" y="222" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111"><tspan x="808" dy="0">auth.js</tspan><tspan x="808" dy="20">singer.js</tspan><tspan x="808" dy="20">review.js</tspan><tspan x="808" dy="20">favorite.js</tspan><tspan x="808" dy="20">recommend.js</tspan><tspan x="808" dy="20">admin.js</tspan><tspan x="808" dy="20">user.js</tspan><tspan x="808" dy="20">upload.js 等</tspan></text>
 
-  <!-- router -->
-  <rect x="110" y="290" width="280" height="100" fill="none" stroke="#000" stroke-width="1.5"/>
-  <text x="120" y="310" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">router/ (路由配置)</text>
-  <line x1="110" y1="317" x2="390" y2="317" stroke="#000" stroke-width="1"/>
-  <text x="120" y="335" font-family="Arial, sans-serif" font-size="10" fill="#000">index.js - 路由定义</text>
-  <text x="130" y="355" font-family="Arial, sans-serif" font-size="9" fill="#666">- 路由守卫 (beforeEach)</text>
-  <text x="130" y="370" font-family="Arial, sans-serif" font-size="9" fill="#666">- 权限控制 (meta.requireAuth)</text>
-  <text x="130" y="385" font-family="Arial, sans-serif" font-size="9" fill="#666">- 懒加载配置</text>
+  <rect x="110" y="360" width="300" height="120" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="110" y1="404" x2="410" y2="404" stroke="#111111" stroke-width="1.5"/>
+  <text x="128" y="390" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="128" dy="0">&lt;&lt;package&gt;&gt; stores/</tspan></text>
+  <text x="128" y="432" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#111111"><tspan x="128" dy="0">user.js：登录态、用户信息、偏好状态</tspan></text>
 
-  <!-- stores -->
-  <rect x="420" y="290" width="280" height="100" fill="none" stroke="#000" stroke-width="1.5"/>
-  <text x="430" y="310" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">stores/ (Pinia状态管理)</text>
-  <line x1="420" y1="317" x2="700" y2="317" stroke="#000" stroke-width="1"/>
-  <text x="430" y="335" font-family="Arial, sans-serif" font-size="10" fill="#000">user.js - 用户状态</text>
-  <text x="440" y="355" font-family="Arial, sans-serif" font-size="9" fill="#666">- 登录状态 (isLoggedIn)</text>
-  <text x="440" y="370" font-family="Arial, sans-serif" font-size="9" fill="#666">- 用户信息 (userInfo)</text>
-  <text x="440" y="385" font-family="Arial, sans-serif" font-size="9" fill="#666">- 令牌管理 (token)</text>
+  <rect x="450" y="360" width="300" height="120" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="450" y1="404" x2="750" y2="404" stroke="#111111" stroke-width="1.5"/>
+  <text x="468" y="390" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="468" dy="0">&lt;&lt;package&gt;&gt; router/</tspan></text>
+  <text x="468" y="432" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111"><tspan x="468" dy="0">index.js：路由定义、标题配置、鉴权守卫</tspan></text>
 
-  <!-- api -->
-  <rect x="110" y="410" width="280" height="120" fill="none" stroke="#000" stroke-width="1.5"/>
-  <text x="120" y="430" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">api/ (接口封装)</text>
-  <line x1="110" y1="437" x2="390" y2="437" stroke="#000" stroke-width="1"/>
-  <text x="120" y="455" font-family="Arial, sans-serif" font-size="10" fill="#000">auth.js - 认证接口</text>
-  <text x="120" y="475" font-family="Arial, sans-serif" font-size="10" fill="#000">singer.js - 歌手接口</text>
-  <text x="120" y="495" font-family="Arial, sans-serif" font-size="10" fill="#000">review.js - 评价接口</text>
-  <text x="120" y="515" font-family="Arial, sans-serif" font-size="10" fill="#000">favorite.js / recommend.js</text>
+  <rect x="790" y="360" width="300" height="120" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="790" y1="404" x2="1090" y2="404" stroke="#111111" stroke-width="1.5"/>
+  <text x="808" y="390" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="808" dy="0">&lt;&lt;package&gt;&gt; utils/</tspan></text>
+  <text x="808" y="432" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111"><tspan x="808" dy="0">request.js：Axios 实例、统一拦截器</tspan></text>
 
-  <!-- utils -->
-  <rect x="420" y="410" width="280" height="120" fill="none" stroke="#000" stroke-width="1.5"/>
-  <text x="430" y="430" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#000">utils/ (工具函数)</text>
-  <line x1="420" y1="437" x2="700" y2="437" stroke="#000" stroke-width="1"/>
-  <text x="430" y="455" font-family="Arial, sans-serif" font-size="10" fill="#000">request.js - Axios封装</text>
-  <text x="440" y="475" font-family="Arial, sans-serif" font-size="9" fill="#666">- 请求拦截器 (注入Token)</text>
-  <text x="440" y="490" font-family="Arial, sans-serif" font-size="9" fill="#666">- 响应拦截器 (401处理)</text>
-  <text x="440" y="505" font-family="Arial, sans-serif" font-size="9" fill="#666">- 错误统一处理</text>
-  <text x="440" y="520" font-family="Arial, sans-serif" font-size="9" fill="#666">- 基础URL配置</text>
-
-  <!-- 技术栈说明 -->
-  <rect x="50" y="575" width="700" height="1" fill="none"/>
-  <text x="60" y="590" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#000">技术栈: Vue.js 3 + Element Plus + Pinia + Vue Router + Axios + Vite</text>
+  <rect x="470" y="540" width="360" height="80" rx="0" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <line x1="470" y1="584" x2="830" y2="584" stroke="#111111" stroke-width="1.5"/>
+  <text x="488" y="570" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111111"><tspan x="488" dy="0">&lt;&lt;rule&gt;&gt; 协同约束</tspan></text>
+  <text x="488" y="612" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#111111"><tspan x="488" dy="0">页面、状态、接口、路由统一围绕 /api 约定协同</tspan></text>
 </svg>

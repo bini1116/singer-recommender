@@ -42,6 +42,19 @@ public class AuthController {
         LoginVO loginVO = userService.login(loginDTO);
         return Result.success("登录成功", loginVO);
     }
+
+    /**
+     * 刷新Token
+     */
+    @PostMapping("/refresh")
+    public Result<LoginVO> refresh(HttpServletRequest request) {
+        String token = request.getHeader("Authorization");
+        if (token != null && token.startsWith("Bearer ")) {
+            token = token.substring(7);
+        }
+        LoginVO loginVO = userService.refreshToken(token);
+        return Result.success("续期成功", loginVO);
+    }
     
     /**
      * 获取当前用户信息

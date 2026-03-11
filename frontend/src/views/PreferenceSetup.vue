@@ -109,10 +109,12 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { MagicStick, Check, Close, Star, View } from '@element-plus/icons-vue'
+import { useUserStore } from '@/stores/user'
 import request from '@/utils/request'
 
 const router = useRouter()
 const route = useRoute()
+const userStore = useUserStore()
 
 const targetCount = 10
 const isFirstTime = computed(() => route.query.firstTime === 'true')
@@ -203,6 +205,11 @@ const nextCard = () => {
 
 const handleLike = async () => {
   if (!currentSinger.value) return
+  if (!userStore.isLoggedIn) {
+    ElMessage.warning('请先登录后再建立偏好画像')
+    router.push('/login')
+    return
+  }
   likeLoading.value = true
   try {
     await request.post(`/favorites/${currentSinger.value.id}`)

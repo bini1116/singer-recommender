@@ -27,7 +27,7 @@
             :src="getCoverUrl(track.coverUrl)" 
             :alt="track.trackName" 
             loading="lazy"
-            @error="(e) => { e.target.src = '/avatar/singer_default.jpg' }"
+            @error="handleCoverError"
           >
           <div class="play-overlay" @click.stop="findSimilar(track)">
             <span class="play-icon">▶</span>
@@ -85,9 +85,16 @@ const scenarios = [
 ]
 
 const getCoverUrl = (url) => {
-  if (!url) return '/avatar/singer_default.jpg'
+  if (!url) return '/avatar/singer_default.svg'
   if (url.startsWith('http')) return url
   return url.startsWith('/') ? url : `/${url}`
+}
+
+const handleCoverError = (event) => {
+  const target = event?.target
+  if (!target) return
+  target.onerror = null
+  target.src = '/avatar/singer_default.svg'
 }
 
 const getEnergyClass = (val) => {

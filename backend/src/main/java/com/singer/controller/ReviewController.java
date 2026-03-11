@@ -32,6 +32,18 @@ public class ReviewController {
         ReviewVO reviewVO = reviewService.addReview(userId, reviewDTO);
         return Result.success("评价成功", reviewVO);
     }
+
+    /**
+     * 更新评价
+     */
+    @PutMapping("/{id}")
+    public Result<ReviewVO> updateReview(@PathVariable Long id,
+                                         @RequestBody @Valid ReviewDTO reviewDTO,
+                                         HttpServletRequest request) {
+        Long userId = (Long) request.getAttribute("userId");
+        ReviewVO reviewVO = reviewService.updateReview(userId, id, reviewDTO);
+        return Result.success("更新成功", reviewVO);
+    }
     
     /**
      * 删除评价
@@ -110,4 +122,3 @@ public class ReviewController {
         return Result.success(pageInfo);
     }
 }
-

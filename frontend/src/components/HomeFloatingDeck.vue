@@ -113,9 +113,14 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { Check, Close, RefreshRight, Star, View } from '@element-plus/icons-vue'
+import { useUserStore } from '@/stores/user'
 import request from '@/utils/request'
+
+const router = useRouter()
+const userStore = useUserStore()
 
 const loading = ref(false)
 const likeLoading = ref(false)
@@ -252,8 +257,18 @@ const nextCard = () => {
   }
 }
 
+const ensureLoggedIn = () => {
+  if (userStore.isLoggedIn) {
+    return true
+  }
+  ElMessage.warning('登录后才能收藏推荐歌手')
+  router.push('/login')
+  return false
+}
+
 const handleLike = async () => {
   if (!currentSinger.value) return
+  if (!ensureLoggedIn()) return
   likeLoading.value = true
   try {
     await request.post(`/favorites/${currentSinger.value.id}`)

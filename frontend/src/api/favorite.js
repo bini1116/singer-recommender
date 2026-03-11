@@ -44,9 +44,9 @@ export function checkFavoriteStatus(singerId) {
 /**
  * 获取收藏数量
  */
-export function getFavoriteCount() {
+export function getFavoriteCount(singerId) {
   return request({
-    url: '/favorites/count',
+    url: `/favorites/count/${singerId}`,
     method: 'get'
   })
 }

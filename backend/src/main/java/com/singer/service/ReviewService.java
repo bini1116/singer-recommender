@@ -15,6 +15,11 @@ public interface ReviewService {
      * 添加评价（用户对歌手评分和评论）
      */
     ReviewVO addReview(Long userId, ReviewDTO reviewDTO);
+
+    /**
+     * 更新评价
+     */
+    ReviewVO updateReview(Long userId, Long reviewId, ReviewDTO reviewDTO);
     
     /**
      * 删除评价（用户只能删除自己的评价，管理员可以删除任何评价）

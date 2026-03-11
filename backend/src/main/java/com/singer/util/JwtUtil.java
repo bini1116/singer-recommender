@@ -1,6 +1,7 @@
 package com.singer.util;
 
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import org.springframework.beans.factory.annotation.Value;
@@ -64,6 +65,22 @@ public class JwtUtil {
             return null;
         }
     }
+
+    /**
+     * 允许从过期Token中读取Claims，用于续期。
+     */
+    public Claims getClaimsAllowExpired(String token) {
+        try {
+            return Jwts.parser()
+                    .setSigningKey(secret)
+                    .parseClaimsJws(token)
+                    .getBody();
+        } catch (ExpiredJwtException e) {
+            return e.getClaims();
+        } catch (Exception e) {
+            return null;
+        }
+    }
     
     /**
      * 从Token中获取用户ID
@@ -115,6 +132,25 @@ public class JwtUtil {
      */
     public boolean validateToken(String token) {
         return !isTokenExpired(token);
+    }
+
+    /**
+     * 刷新Token。
+     */
+    public String refreshToken(String token) {
+        Claims claims = getClaimsAllowExpired(token);
+        if (claims == null) {
+            return null;
+        }
+
+        Number userIdNumber = claims.get("userId", Number.class);
+        if (userIdNumber == null) {
+            return null;
+        }
+
+        String username = claims.getSubject();
+        String role = claims.get("role", String.class);
+        return generateToken(userIdNumber.longValue(), username, role);
     }
     
 }

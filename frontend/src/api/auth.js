@@ -32,3 +32,13 @@ export function getCurrentUser() {
   })
 }
 
+/**
+ * 刷新Token
+ */
+export function refreshToken() {
+  return request({
+    url: '/auth/refresh',
+    method: 'post'
+  })
+}
+

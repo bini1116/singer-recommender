@@ -37,6 +37,11 @@ public class UserVO {
      * 角色
      */
     private String role;
+
+    /**
+     * 状态：1正常 0禁用
+     */
+    private Integer status;
     
     /**
      * 创建时间

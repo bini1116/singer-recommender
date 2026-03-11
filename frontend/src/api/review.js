@@ -44,6 +44,16 @@ export function checkReviewStatus(singerId) {
 }
 
 /**
+ * 获取我对某位歌手的评价
+ */
+export function getMySingerReview(singerId) {
+  return request({
+    url: `/reviews/singer/${singerId}/my`,
+    method: 'get'
+  })
+}
+
+/**
  * 更新评价
  */
 export function updateReview(reviewId, data) {

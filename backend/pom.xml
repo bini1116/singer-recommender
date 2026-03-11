@@ -102,6 +102,13 @@
             <version>2.0.43</version>
         </dependency>
 
+        <!-- Excel import -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>5.2.5</version>
+        </dependency>
+
         <!-- SpringBoot Test -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

@@ -1,35 +1,101 @@
 <template>
   <div class="admin">
-    <el-card class="glass-card">
-      <el-tabs v-model="activeTab" @tab-click="handleTabClick" class="custom-tabs">
+    <div class="stats-grid">
+      <el-card v-for="item in statCards" :key="item.label" class="stats-card glass-card" shadow="never">
+        <div class="stats-icon" :class="item.tone">
+          <el-icon><component :is="item.icon" /></el-icon>
+        </div>
+        <div class="stats-content">
+          <div class="stats-label">{{ item.label }}</div>
+          <div class="stats-value">{{ item.value }}</div>
+          <div class="stats-extra">{{ item.extra }}</div>
+        </div>
+      </el-card>
+    </div>
+
+    <el-card class="glass-card main-card" shadow="never">
+      <el-tabs v-model="activeTab" class="custom-tabs" @tab-change="handleTabChange">
+        <el-tab-pane label="总览" name="overview">
+          <div class="overview-grid">
+            <el-card class="panel-card" shadow="never">
+              <template #header>
+                <span>系统运营状态</span>
+              </template>
+              <div class="metric-list">
+                <div class="metric-item">
+                  <span>近 7 天新增用户</span>
+                  <strong>{{ stats.newUsersIn7Days || 0 }}</strong>
+                </div>
+                <div class="metric-item">
+                  <span>歌手总数</span>
+                  <strong>{{ stats.totalSingers || 0 }}</strong>
+                </div>
+                <div class="metric-item">
+                  <span>评论总数</span>
+                  <strong>{{ stats.totalReviews || 0 }}</strong>
+                </div>
+                <div class="metric-item">
+                  <span>收藏总数</span>
+                  <strong>{{ stats.totalFavorites || 0 }}</strong>
+                </div>
+              </div>
+            </el-card>
+          </div>
+        </el-tab-pane>
+
         <el-tab-pane label="歌手管理" name="singers">
-          <template #label>
-            <span class="tab-label"><el-icon><UserFilled /></el-icon> 歌手管理</span>
-          </template>
-          
-          <div class="tab-header">
-            <el-button type="primary" :icon="Plus" @click="handleAdd" round class="action-btn">
-              添加歌手
-            </el-button>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <el-input
+                v-model="singerQuery.keyword"
+                placeholder="搜索歌手名称"
+                clearable
+                @keyup.enter="searchSingers"
+                @clear="searchSingers"
+              >
+                <template #append>
+                  <el-button :icon="Search" @click="searchSingers" />
+                </template>
+              </el-input>
+            </div>
+            <div class="toolbar-right">
+              <el-button plain :icon="Download" :disabled="!singers.length" @click="exportSingers">
+                导出当前页
+              </el-button>
+              <el-button type="danger" plain :disabled="selectedSingerIds.length === 0" @click="handleBatchSingerDelete">
+                批量删除
+              </el-button>
+              <el-button type="primary" :icon="Plus" round @click="handleAddSinger">
+                添加歌手
+              </el-button>
+            </div>
           </div>
 
-          <el-table :data="singers" v-loading="loading" class="custom-table" :header-cell-style="{background: 'rgba(255,255,255,0.05)', color: '#fff'}" :row-style="{background: 'transparent', color: '#fff'}">
+          <el-table
+            v-loading="singerLoading"
+            :data="singers"
+            class="custom-table"
+            @selection-change="handleSingerSelectionChange"
+          >
+            <el-table-column type="selection" width="50" />
             <el-table-column prop="id" label="ID" width="80" />
-            <el-table-column label="头像" width="80">
+            <el-table-column label="图片" width="92">
               <template #default="{ row }">
-                <el-avatar :size="50" :src="row.avatar" shape="square" class="singer-avatar" />
+                <el-avatar :size="54" :src="getImageUrl(row.photo || row.avatar)" shape="square" class="singer-avatar">
+                  {{ getInitial(row.name) }}
+                </el-avatar>
               </template>
             </el-table-column>
-            <el-table-column prop="name" label="名称" />
-            <el-table-column prop="genre" label="流派" width="100">
+            <el-table-column prop="name" label="名称" min-width="140" />
+            <el-table-column prop="genre" label="流派" width="110">
               <template #default="{ row }">
-                <el-tag effect="dark" round size="small">{{ row.genre }}</el-tag>
+                <el-tag effect="dark" round size="small">{{ row.genre || '未分类' }}</el-tag>
               </template>
             </el-table-column>
             <el-table-column prop="country" label="国家/地区" width="120" />
-            <el-table-column prop="avgRating" label="评分" width="150">
+            <el-table-column prop="avgRating" label="评分" width="170">
               <template #default="{ row }">
-                <el-rate :model-value="Number(row.avgRating)" disabled text-color="#ff9900" />
+                <el-rate :model-value="Number(row.avgRating) || 0" disabled />
               </template>
             </el-table-column>
             <el-table-column prop="favoriteCount" label="收藏数" width="100" />
@@ -37,19 +103,8 @@
             <el-table-column label="操作" width="180" fixed="right">
               <template #default="{ row }">
                 <div class="operation-btns">
-                  <el-button
-                    type="primary"
-                    size="small"
-                    :icon="Edit"
-                    @click="handleEdit(row)"
-                    circle
-                    plain
-                  />
-                  <el-popconfirm
-                    title="确定要删除这个歌手吗？"
-                    @confirm="handleDelete(row.id)"
-                    width="200"
-                  >
+                  <el-button type="primary" size="small" :icon="Edit" circle plain @click="handleEditSinger(row)" />
+                  <el-popconfirm title="确定删除这个歌手吗？" width="220" @confirm="handleDeleteSinger(row.id)">
                     <template #reference>
                       <el-button type="danger" size="small" :icon="Delete" circle plain />
                     </template>
@@ -61,38 +116,145 @@
 
           <div class="pagination">
             <el-pagination
-              v-model:current-page="queryParams.page"
-              v-model:page-size="queryParams.size"
-              :total="total"
+              v-model:current-page="singerQuery.page"
+              v-model:page-size="singerQuery.size"
+              :total="singerTotal"
               layout="total, prev, pager, next"
-              @current-change="loadSingers"
               background
+              @current-change="loadSingers"
+            />
+          </div>
+        </el-tab-pane>
+
+        <el-tab-pane label="用户管理" name="users">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <el-input
+                v-model="userQuery.keyword"
+                placeholder="搜索用户名或邮箱"
+                clearable
+                @keyup.enter="searchUsers"
+                @clear="searchUsers"
+              >
+                <template #append>
+                  <el-button :icon="Search" @click="searchUsers" />
+                </template>
+              </el-input>
+            </div>
+            <div class="toolbar-right">
+              <el-button plain :icon="Download" :disabled="!users.length" @click="exportUsers">
+                导出当前页
+              </el-button>
+              <el-button type="warning" plain :disabled="selectedUserIds.length === 0" @click="handleBatchUserStatus(0)">
+                批量禁用
+              </el-button>
+              <el-button type="success" plain :disabled="selectedUserIds.length === 0" @click="handleBatchUserStatus(1)">
+                批量恢复
+              </el-button>
+            </div>
+          </div>
+
+          <el-table v-loading="userLoading" :data="users" class="custom-table" @selection-change="handleUserSelectionChange">
+            <el-table-column type="selection" width="50" />
+            <el-table-column prop="id" label="ID" width="80" />
+            <el-table-column label="用户" min-width="220">
+              <template #default="{ row }">
+                <div class="user-cell">
+                  <el-avatar :src="getImageUrl(row.avatar)" :size="42" class="user-avatar">
+                    {{ getInitial(row.username) }}
+                  </el-avatar>
+                  <div>
+                    <div class="cell-title">{{ row.username }}</div>
+                    <div class="cell-subtitle">{{ row.email || '未填写邮箱' }}</div>
+                  </div>
+                </div>
+              </template>
+            </el-table-column>
+            <el-table-column prop="role" label="角色" width="110">
+              <template #default="{ row }">
+                <el-tag :type="row.role === 'ADMIN' ? 'danger' : 'info'" effect="dark">
+                  {{ row.role === 'ADMIN' ? '管理员' : '普通用户' }}
+                </el-tag>
+              </template>
+            </el-table-column>
+            <el-table-column prop="status" label="状态" width="110">
+              <template #default="{ row }">
+                <el-tag :type="row.status === 1 ? 'success' : 'warning'" effect="dark">
+                  {{ row.status === 1 ? '正常' : '禁用' }}
+                </el-tag>
+              </template>
+            </el-table-column>
+            <el-table-column prop="createTime" label="注册时间" width="180" />
+            <el-table-column label="操作" width="160" fixed="right">
+              <template #default="{ row }">
+                <el-button
+                  :type="row.status === 1 ? 'warning' : 'success'"
+                  size="small"
+                  plain
+                  :disabled="row.role === 'ADMIN'"
+                  @click="handleToggleUserStatus(row)"
+                >
+                  {{ row.status === 1 ? '禁用' : '恢复' }}
+                </el-button>
+              </template>
+            </el-table-column>
+          </el-table>
+
+          <div class="pagination">
+            <el-pagination
+              v-model:current-page="userQuery.page"
+              v-model:page-size="userQuery.size"
+              :total="userTotal"
+              layout="total, prev, pager, next"
+              background
+              @current-change="loadUsers"
             />
           </div>
         </el-tab-pane>
 
         <el-tab-pane label="评论审核" name="reviews">
-          <template #label>
-            <span class="tab-label"><el-icon><ChatDotSquare /></el-icon> 评论审核</span>
-          </template>
-          
-          <el-table :data="reviews" v-loading="reviewLoading" class="custom-table" :header-cell-style="{background: 'rgba(255,255,255,0.05)', color: '#fff'}" :row-style="{background: 'transparent', color: '#fff'}">
+          <div class="toolbar">
+            <div class="toolbar-right full-width">
+              <el-button plain :icon="Download" :disabled="!reviews.length" @click="exportReviews">
+                导出当前页
+              </el-button>
+              <el-button type="success" plain :disabled="selectedReviewIds.length === 0" @click="handleBatchReviewStatus(1)">
+                批量通过
+              </el-button>
+              <el-button type="warning" plain :disabled="selectedReviewIds.length === 0" @click="handleBatchReviewStatus(2)">
+                批量拒绝
+              </el-button>
+              <el-button type="danger" plain :disabled="selectedReviewIds.length === 0" @click="handleBatchReviewDelete">
+                批量删除
+              </el-button>
+            </div>
+          </div>
+
+          <el-table
+            v-loading="reviewLoading"
+            :data="reviews"
+            class="custom-table"
+            @selection-change="handleReviewSelectionChange"
+          >
+            <el-table-column type="selection" width="50" />
             <el-table-column prop="id" label="ID" width="80" />
-            <el-table-column label="用户" width="150">
+            <el-table-column label="用户" min-width="180">
               <template #default="{ row }">
-                <div style="display: flex; align-items: center; gap: 8px;">
-                  <el-avatar :size="30" :src="row.userAvatar" class="user-avatar">{{ row.username.charAt(0) }}</el-avatar>
+                <div class="user-cell">
+                  <el-avatar :size="36" :src="getImageUrl(row.userAvatar)" class="user-avatar">
+                    {{ getInitial(row.username) }}
+                  </el-avatar>
                   <span>{{ row.username }}</span>
                 </div>
               </template>
             </el-table-column>
-            <el-table-column prop="singerName" label="歌手" width="120" />
-            <el-table-column prop="rating" label="评分" width="150">
+            <el-table-column prop="singerName" label="歌手" width="140" />
+            <el-table-column prop="rating" label="评分" width="160">
               <template #default="{ row }">
-                <el-rate :model-value="row.rating" disabled text-color="#ff9900" />
+                <el-rate :model-value="row.rating" disabled />
               </template>
             </el-table-column>
-            <el-table-column prop="content" label="评论内容" />
+            <el-table-column prop="content" label="评论内容" min-width="240" show-overflow-tooltip />
             <el-table-column prop="status" label="状态" width="100">
               <template #default="{ row }">
                 <el-tag v-if="row.status === 0" type="warning" effect="dark">待审核</el-tag>
@@ -101,32 +263,16 @@
               </template>
             </el-table-column>
             <el-table-column prop="createTime" label="提交时间" width="180" />
-            <el-table-column label="操作" width="200" fixed="right">
+            <el-table-column label="操作" width="220" fixed="right">
               <template #default="{ row }">
                 <div class="operation-btns">
-                  <el-button
-                    v-if="row.status === 0"
-                    type="success"
-                    size="small"
-                    @click="handleApproveReview(row.id)"
-                    plain
-                  >
+                  <el-button v-if="row.status !== 1" type="success" size="small" plain @click="updateReviewStatus(row.id, 1)">
                     通过
                   </el-button>
-                  <el-button
-                    v-if="row.status === 0"
-                    type="warning"
-                    size="small"
-                    @click="handleRejectReview(row.id)"
-                    plain
-                  >
+                  <el-button v-if="row.status !== 2" type="warning" size="small" plain @click="updateReviewStatus(row.id, 2)">
                     拒绝
                   </el-button>
-                  <el-popconfirm
-                    title="确定要删除这条评论吗？"
-                    @confirm="handleDeleteReview(row.id)"
-                    width="200"
-                  >
+                  <el-popconfirm title="确定删除这条评论吗？" width="220" @confirm="handleDeleteReview(row.id)">
                     <template #reference>
                       <el-button type="danger" size="small" :icon="Delete" circle plain />
                     </template>
@@ -138,26 +284,41 @@
 
           <div class="pagination">
             <el-pagination
-              v-model:current-page="reviewQueryParams.page"
-              v-model:page-size="reviewQueryParams.size"
+              v-model:current-page="reviewQuery.page"
+              v-model:page-size="reviewQuery.size"
               :total="reviewTotal"
               layout="total, prev, pager, next"
-              @current-change="loadReviews"
               background
+              @current-change="loadReviews"
             />
           </div>
+        </el-tab-pane>
+
+        <el-tab-pane label="数据同步中心" name="sync" lazy>
+          <AdminSingerSyncCenter @imported="handleSingerImported" />
+        </el-tab-pane>
+
+        <el-tab-pane label="推荐中心" name="recommendations" lazy>
+          <AdminRecommendCenter />
         </el-tab-pane>
       </el-tabs>
     </el-card>
 
-    <!-- 添加/编辑对话框 -->
-    <el-dialog
-      v-model="showDialog"
-      :title="dialogTitle"
-      width="600px"
-      class="custom-dialog"
-    >
-      <el-form :model="singerForm" label-width="100px" class="custom-form">
+    <el-dialog v-model="showSingerDialog" :title="isEditSinger ? '编辑歌手' : '添加歌手'" width="720px" class="custom-dialog">
+      <el-form :model="singerForm" label-width="96px" class="custom-form">
+        <div class="upload-panel">
+          <div class="upload-preview">
+            <el-image v-if="singerPreview" :src="singerPreview" fit="cover" class="preview-image" />
+            <div v-else class="preview-placeholder">{{ getInitial(singerForm.name || '歌') }}</div>
+          </div>
+          <div class="upload-actions">
+            <el-upload :show-file-list="false" :http-request="handleSingerImageUpload" accept="image/*">
+              <el-button type="primary" plain>上传歌手图片</el-button>
+            </el-upload>
+            <span class="upload-hint">上传后会同时写入头像和详情图，优先用于前台展示。</span>
+          </div>
+        </div>
+
         <el-form-item label="歌手名称">
           <el-input v-model="singerForm.name" placeholder="请输入歌手名称" />
         </el-form-item>
@@ -179,61 +340,101 @@
           <el-date-picker
             v-model="singerForm.birthDate"
             type="date"
-            placeholder="选择日期"
             value-format="YYYY-MM-DD"
+            placeholder="选择出生日期"
             style="width: 100%"
           />
         </el-form-item>
-        <el-form-item label="头像URL">
-          <el-input v-model="singerForm.avatar" placeholder="请输入头像URL" />
+        <el-form-item label="图片地址">
+          <el-input v-model="singerForm.avatar" placeholder="可手动填写图片地址" />
+        </el-form-item>
+        <el-form-item label="网易云链接">
+          <el-input v-model="singerForm.neteaseUrl" placeholder="可选：填写网易云音乐歌手页链接" />
         </el-form-item>
         <el-form-item label="简介">
           <el-input
             v-model="singerForm.description"
             type="textarea"
-            :rows="4"
+            :rows="5"
+            maxlength="500"
+            show-word-limit
             placeholder="请输入歌手简介"
           />
         </el-form-item>
       </el-form>
       <template #footer>
-        <div class="dialog-footer">
-          <el-button @click="showDialog = false" class="cancel-btn">取消</el-button>
-          <el-button type="primary" @click="handleSubmit" :loading="submitting" class="submit-btn">
-            确定
-          </el-button>
-        </div>
+        <el-button @click="showSingerDialog = false">取消</el-button>
+        <el-button type="primary" :loading="singerSubmitting" @click="handleSubmitSinger">保存</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted } from 'vue'
-import { getSingers, addSinger, updateSinger, deleteSinger } from '@/api/singer'
-import { ElMessage } from 'element-plus'
-import { Plus, Edit, Delete, UserFilled, ChatDotSquare } from '@element-plus/icons-vue'
+import { computed, onMounted, reactive, ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import {
+  ChatDotSquare,
+  Delete,
+  Download,
+  Edit,
+  Plus,
+  Search,
+  Star,
+  User,
+  UserFilled
+} from '@element-plus/icons-vue'
+import { addSinger, deleteSinger, getSingers, updateSinger } from '@/api/singer'
+import { batchUpdateAdminUserStatus, getAdminStatistics, getAdminUsers, updateAdminUserStatus } from '@/api/admin'
+import { uploadSingerImage } from '@/api/upload'
+import AdminRecommendCenter from '@/components/admin/AdminRecommendCenter.vue'
+import AdminSingerSyncCenter from '@/components/admin/AdminSingerSyncCenter.vue'
+import { downloadCsv } from '@/utils/export'
 import request from '@/utils/request'
 
-const activeTab = ref('singers')
-const loading = ref(false)
-const submitting = ref(false)
-const singers = ref([])
-const total = ref(0)
-const showDialog = ref(false)
-const isEdit = ref(false)
-const editId = ref(null)
+const activeTab = ref('overview')
 
-const queryParams = reactive({
-  page: 1,
-  size: 10
+const stats = reactive({
+  totalUsers: 0,
+  totalSingers: 0,
+  totalReviews: 0,
+  totalFavorites: 0,
+  newUsersIn7Days: 0
 })
 
-// 评论审核相关
+const singerLoading = ref(false)
+const singers = ref([])
+const singerTotal = ref(0)
+const selectedSingerIds = ref([])
+
+const userLoading = ref(false)
+const users = ref([])
+const userTotal = ref(0)
+const selectedUserIds = ref([])
+
 const reviewLoading = ref(false)
 const reviews = ref([])
 const reviewTotal = ref(0)
-const reviewQueryParams = reactive({
+const selectedReviewIds = ref([])
+
+const showSingerDialog = ref(false)
+const singerSubmitting = ref(false)
+const isEditSinger = ref(false)
+const editingSingerId = ref(null)
+
+const singerQuery = reactive({
+  page: 1,
+  size: 10,
+  keyword: ''
+})
+
+const userQuery = reactive({
+  page: 1,
+  size: 10,
+  keyword: ''
+})
+
+const reviewQuery = reactive({
   page: 1,
   size: 10
 })
@@ -244,221 +445,490 @@ const singerForm = reactive({
   country: '',
   birthDate: '',
   avatar: '',
+  photo: '',
+  neteaseUrl: '',
   description: ''
 })
 
-const dialogTitle = computed(() => isEdit.value ? '编辑歌手' : '添加歌手')
+const statCards = computed(() => [
+  {
+    label: '用户总数',
+    value: stats.totalUsers || 0,
+    extra: `近 7 天新增 ${stats.newUsersIn7Days || 0}`,
+    icon: User,
+    tone: 'cyan'
+  },
+  {
+    label: '歌手总数',
+    value: stats.totalSingers || 0,
+    extra: '用于推荐与搜索展示',
+    icon: UserFilled,
+    tone: 'blue'
+  },
+  {
+    label: '评论总数',
+    value: stats.totalReviews || 0,
+    extra: '支持审核与治理',
+    icon: ChatDotSquare,
+    tone: 'gold'
+  },
+  {
+    label: '收藏总数',
+    value: stats.totalFavorites || 0,
+    extra: '体现偏好沉淀',
+    icon: Star,
+    tone: 'pink'
+  }
+])
 
-// 加载歌手列表
+const singerPreview = computed(() => getImageUrl(singerForm.photo || singerForm.avatar))
+
+const getImageUrl = (url) => {
+  if (!url) return ''
+  if (url.startsWith('http')) return url
+  return url.startsWith('/') ? url : `/${url}`
+}
+
+const getInitial = (value) => {
+  if (!value) return '?'
+  return value.trim().charAt(0).toUpperCase()
+}
+
+const loadStatistics = async () => {
+  try {
+    const res = await getAdminStatistics()
+    Object.assign(stats, res.data || {})
+  } catch (error) {
+    console.error('加载统计失败', error)
+  }
+}
+
 const loadSingers = async () => {
-  loading.value = true
+  singerLoading.value = true
   try {
-    const res = await getSingers(queryParams)
-    singers.value = res.data.records
-    total.value = res.data.total
-  } catch (error) {
-    console.error('获取歌手列表失败：', error)
+    const res = await getSingers(singerQuery)
+    singers.value = (res.data.records || []).map((item) => ({
+      ...item,
+      avgRating: Number(item.avgRating) || 0
+    }))
+    singerTotal.value = res.data.total || 0
   } finally {
-    loading.value = false
+    singerLoading.value = false
   }
 }
 
-// 添加
-const handleAdd = () => {
-  isEdit.value = false
-  resetForm()
-  showDialog.value = true
-}
-
-// 编辑
-const handleEdit = (row) => {
-  isEdit.value = true
-  editId.value = row.id
-  Object.assign(singerForm, {
-    name: row.name,
-    genre: row.genre,
-    country: row.country,
-    birthDate: row.birthDate,
-    avatar: row.avatar,
-    description: row.description
-  })
-  showDialog.value = true
-}
-
-// 删除
-const handleDelete = async (id) => {
+const loadUsers = async () => {
+  userLoading.value = true
   try {
-    await deleteSinger(id)
-    ElMessage.success('删除成功')
-    loadSingers()
-  } catch (error) {
-    console.error('删除失败：', error)
-  }
-}
-
-// 提交
-const handleSubmit = async () => {
-  if (!singerForm.name) {
-    ElMessage.warning('请输入歌手名称')
-    return
-  }
-
-  submitting.value = true
-  try {
-    if (isEdit.value) {
-      await updateSinger(editId.value, singerForm)
-      ElMessage.success('更新成功')
-    } else {
-      await addSinger(singerForm)
-      ElMessage.success('添加成功')
-    }
-    showDialog.value = false
-    loadSingers()
-  } catch (error) {
-    console.error('提交失败：', error)
+    const res = await getAdminUsers(userQuery)
+    users.value = res.data.records || []
+    userTotal.value = res.data.total || 0
   } finally {
-    submitting.value = false
+    userLoading.value = false
   }
 }
 
-// 重置表单
-const resetForm = () => {
+const loadReviews = async () => {
+  reviewLoading.value = true
+  try {
+    const res = await request.get('/reviews/admin/all', {
+      params: reviewQuery
+    })
+    reviews.value = res.data.records || []
+    reviewTotal.value = res.data.total || 0
+  } finally {
+    reviewLoading.value = false
+  }
+}
+
+const handleTabChange = async (name) => {
+  if (name === 'singers') {
+    await loadSingers()
+  } else if (name === 'users') {
+    await loadUsers()
+  } else if (name === 'reviews') {
+    await loadReviews()
+  }
+}
+
+const searchSingers = () => {
+  singerQuery.page = 1
+  loadSingers()
+}
+
+const searchUsers = () => {
+  userQuery.page = 1
+  loadUsers()
+}
+
+const handleSingerSelectionChange = (rows) => {
+  selectedSingerIds.value = rows.map((item) => item.id)
+}
+
+const handleUserSelectionChange = (rows) => {
+  selectedUserIds.value = rows.filter((item) => item.role !== 'ADMIN').map((item) => item.id)
+}
+
+const handleReviewSelectionChange = (rows) => {
+  selectedReviewIds.value = rows.map((item) => item.id)
+}
+
+const resetSingerForm = () => {
   Object.assign(singerForm, {
     name: '',
     genre: '',
     country: '',
     birthDate: '',
     avatar: '',
+    photo: '',
+    neteaseUrl: '',
     description: ''
   })
 }
 
-// 标签页切换
-const handleTabClick = (tab) => {
-  if (tab.props.name === 'reviews') {
-    loadReviews()
-  }
+const handleAddSinger = () => {
+  isEditSinger.value = false
+  editingSingerId.value = null
+  resetSingerForm()
+  showSingerDialog.value = true
 }
 
-// 加载评论列表
-const loadReviews = async () => {
-  reviewLoading.value = true
+const handleEditSinger = (row) => {
+  isEditSinger.value = true
+  editingSingerId.value = row.id
+  Object.assign(singerForm, {
+    name: row.name || '',
+    genre: row.genre || '',
+    country: row.country || '',
+    birthDate: row.birthDate || '',
+    avatar: row.avatar || '',
+    photo: row.photo || '',
+    neteaseUrl: row.neteaseUrl || '',
+    description: row.description || ''
+  })
+  showSingerDialog.value = true
+}
+
+const handleSingerImageUpload = async ({ file }) => {
+  const res = await uploadSingerImage(file)
+  singerForm.avatar = res.data
+  singerForm.photo = res.data
+  ElMessage.success('图片上传成功')
+}
+
+const handleSubmitSinger = async () => {
+  if (!singerForm.name) {
+    ElMessage.warning('请输入歌手名称')
+    return
+  }
+
+  singerSubmitting.value = true
   try {
-    const res = await request.get('/reviews/admin/all', {
-      params: reviewQueryParams
-    })
-    reviews.value = res.data.records
-    reviewTotal.value = res.data.total
-  } catch (error) {
-    console.error('加载评论失败：', error)
+    const payload = {
+      ...singerForm,
+      photo: singerForm.photo || singerForm.avatar
+    }
+
+    if (isEditSinger.value) {
+      await updateSinger(editingSingerId.value, payload)
+      ElMessage.success('歌手信息已更新')
+    } else {
+      await addSinger(payload)
+      ElMessage.success('歌手已添加')
+    }
+
+    showSingerDialog.value = false
+    await Promise.all([loadSingers(), loadStatistics()])
   } finally {
-    reviewLoading.value = false
+    singerSubmitting.value = false
   }
 }
 
-// 审核通过
-const handleApproveReview = async (id) => {
-  try {
-    await request.put(`/reviews/${id}/status`, { status: 1 })
-    ElMessage.success('审核通过')
-    loadReviews()
-  } catch (error) {
-    console.error('审核失败：', error)
-  }
+const handleDeleteSinger = async (id) => {
+  await deleteSinger(id)
+  ElMessage.success('删除成功')
+  await Promise.all([loadSingers(), loadStatistics()])
 }
 
-// 审核拒绝
-const handleRejectReview = async (id) => {
-  try {
-    await request.put(`/reviews/${id}/status`, { status: 2 })
-    ElMessage.success('已拒绝')
-    loadReviews()
-  } catch (error) {
-    console.error('操作失败：', error)
-  }
+const handleBatchSingerDelete = async () => {
+  await ElMessageBox.confirm(`确定删除选中的 ${selectedSingerIds.value.length} 位歌手吗？`, '批量删除', {
+    type: 'warning'
+  })
+  await Promise.all(selectedSingerIds.value.map((id) => deleteSinger(id)))
+  ElMessage.success('批量删除完成')
+  selectedSingerIds.value = []
+  await Promise.all([loadSingers(), loadStatistics()])
 }
 
-// 删除评论
+const handleToggleUserStatus = async (row) => {
+  const nextStatus = row.status === 1 ? 0 : 1
+  await updateAdminUserStatus(row.id, { status: nextStatus })
+  ElMessage.success(nextStatus === 1 ? '用户已恢复' : '用户已禁用')
+  await Promise.all([loadUsers(), loadStatistics()])
+}
+
+const handleBatchUserStatus = async (status) => {
+  if (!selectedUserIds.value.length) {
+    return
+  }
+
+  await batchUpdateAdminUserStatus({
+    userIds: selectedUserIds.value,
+    status
+  })
+  ElMessage.success(status === 1 ? '批量恢复完成' : '批量禁用完成')
+  selectedUserIds.value = []
+  await Promise.all([loadUsers(), loadStatistics()])
+}
+
+const updateReviewStatus = async (id, status) => {
+  await request.put(`/reviews/${id}/status`, { status })
+  ElMessage.success(status === 1 ? '评论已通过' : '评论已拒绝')
+  await Promise.all([loadReviews(), loadStatistics()])
+}
+
 const handleDeleteReview = async (id) => {
-  try {
-    await request.delete(`/reviews/${id}`)
-    ElMessage.success('删除成功')
-    loadReviews()
-  } catch (error) {
-    console.error('删除失败：', error)
-  }
+  await request.delete(`/reviews/${id}`)
+  ElMessage.success('评论已删除')
+  await Promise.all([loadReviews(), loadStatistics()])
 }
 
-onMounted(() => {
-  loadSingers()
+const handleBatchReviewStatus = async (status) => {
+  await Promise.all(selectedReviewIds.value.map((id) => request.put(`/reviews/${id}/status`, { status })))
+  ElMessage.success(status === 1 ? '批量通过完成' : '批量拒绝完成')
+  selectedReviewIds.value = []
+  await Promise.all([loadReviews(), loadStatistics()])
+}
+
+const handleBatchReviewDelete = async () => {
+  await ElMessageBox.confirm(`确定删除选中的 ${selectedReviewIds.value.length} 条评论吗？`, '批量删除', {
+    type: 'warning'
+  })
+  await Promise.all(selectedReviewIds.value.map((id) => request.delete(`/reviews/${id}`)))
+  ElMessage.success('批量删除完成')
+  selectedReviewIds.value = []
+  await Promise.all([loadReviews(), loadStatistics()])
+}
+
+const exportSingers = () => {
+  downloadCsv(
+    'admin-singers.csv',
+    [
+      { label: 'ID', value: 'id' },
+      { label: '歌手名称', value: 'name' },
+      { label: '流派', value: 'genre' },
+      { label: '国家地区', value: 'country' },
+      { label: '评分', value: (row) => Number(row.avgRating || 0).toFixed(2) },
+      { label: '收藏数', value: 'favoriteCount' },
+      { label: '浏览量', value: 'viewCount' }
+    ],
+    singers.value
+  )
+}
+
+const exportUsers = () => {
+  downloadCsv(
+    'admin-users.csv',
+    [
+      { label: 'ID', value: 'id' },
+      { label: '用户名', value: 'username' },
+      { label: '邮箱', value: 'email' },
+      { label: '角色', value: (row) => (row.role === 'ADMIN' ? '管理员' : '普通用户') },
+      { label: '状态', value: (row) => (row.status === 1 ? '正常' : '禁用') },
+      { label: '注册时间', value: 'createTime' }
+    ],
+    users.value
+  )
+}
+
+const exportReviews = () => {
+  downloadCsv(
+    'admin-reviews.csv',
+    [
+      { label: 'ID', value: 'id' },
+      { label: '用户', value: 'username' },
+      { label: '歌手', value: 'singerName' },
+      { label: '评分', value: 'rating' },
+      { label: '状态', value: (row) => (row.status === 0 ? '待审核' : row.status === 1 ? '已通过' : '已拒绝') },
+      { label: '评论内容', value: 'content' },
+      { label: '提交时间', value: 'createTime' }
+    ],
+    reviews.value
+  )
+}
+
+const handleSingerImported = async () => {
+  await Promise.all([loadStatistics(), loadSingers()])
+}
+
+onMounted(async () => {
+  await Promise.all([loadStatistics(), loadSingers()])
 })
 </script>
 
 <style scoped lang="scss">
 .admin {
-  max-width: 1400px;
+  max-width: 1480px;
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 32px 20px 48px;
   position: relative;
   z-index: 1;
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
-  padding: 20px;
+  background: rgba(15, 23, 42, 0.66);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(16px);
+  border-radius: 24px;
   color: #fff;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  
+}
+
+.main-card {
+  padding: 8px;
+
   :deep(.el-card__body) {
-    padding: 0;
+    padding: 12px;
   }
 }
 
-.tab-header {
-  margin-bottom: 20px;
-  display: flex;
-  justify-content: flex-end;
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
 }
 
-.tab-label {
+.stats-card {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 16px;
+  gap: 16px;
+  min-height: 120px;
 }
 
-.action-btn {
-  background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
-  border: none;
-  padding: 10px 25px;
-  transition: all 0.3s ease;
-  
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
+.stats-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+
+  &.cyan {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.3), rgba(34, 211, 238, 0.1));
+    color: #67e8f9;
   }
+
+  &.blue {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(96, 165, 250, 0.1));
+    color: #93c5fd;
+  }
+
+  &.gold {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(251, 191, 36, 0.1));
+    color: #fcd34d;
+  }
+
+  &.pink {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.3), rgba(244, 114, 182, 0.1));
+    color: #f9a8d4;
+  }
+}
+
+.stats-label {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.stats-value {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 6px 0;
+}
+
+.stats-extra {
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.panel-card {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 20px;
+  color: #fff;
+
+  :deep(.el-card__header) {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    color: #e2e8f0;
+  }
+}
+
+.metric-list {
+  display: grid;
+  gap: 14px;
+}
+
+.metric-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(30, 41, 59, 0.65);
+  color: #cbd5e1;
+
+  strong {
+    color: #fff;
+    font-size: 22px;
+  }
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.toolbar-left {
+  width: min(360px, 100%);
+}
+
+.toolbar-right {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.toolbar-right.full-width {
+  width: 100%;
 }
 
 .custom-table {
-  background-color: transparent !important;
+  background: transparent !important;
   --el-table-tr-bg-color: transparent;
-  --el-table-header-bg-color: rgba(255, 255, 255, 0.05);
-  --el-table-row-hover-bg-color: rgba(255, 255, 255, 0.1);
-  --el-table-border-color: rgba(255, 255, 255, 0.08);
+  --el-table-header-bg-color: rgba(255, 255, 255, 0.04);
+  --el-table-row-hover-bg-color: rgba(148, 163, 184, 0.08);
+  --el-table-border-color: rgba(148, 163, 184, 0.12);
   color: #e2e8f0;
 
   :deep(th.el-table__cell) {
-    background-color: rgba(255, 255, 255, 0.05) !important;
+    background-color: rgba(255, 255, 255, 0.04) !important;
     color: #fff;
     font-weight: 600;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   :deep(td.el-table__cell) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
   }
 
   :deep(.el-table__inner-wrapper::before) {
@@ -466,144 +936,137 @@ onMounted(() => {
   }
 }
 
-.singer-avatar {
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.user-avatar {
-  background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
-  color: white;
+.cell-title {
+  color: #fff;
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cell-subtitle {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.singer-avatar,
+.user-avatar {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.9), rgba(56, 189, 248, 0.75));
+  color: #fff;
 }
 
 .operation-btns {
   display: flex;
-  gap: 10px;
+  gap: 8px;
+  align-items: center;
 }
 
 .pagination {
   display: flex;
   justify-content: center;
-  margin-top: 30px;
-  
-  :deep(.el-pagination.is-background .el-pager li:not(.is-disabled)) {
-    background-color: rgba(255, 255, 255, 0.05);
-    color: #94a3b8;
-    
-    &.is-active {
-      background-color: #0ea5e9;
-      color: #fff;
-    }
-    
-    &:hover {
-      color: #38bdf8;
-    }
-  }
-  
-  :deep(.el-pagination.is-background .btn-prev),
-  :deep(.el-pagination.is-background .btn-next) {
-    background-color: rgba(255, 255, 255, 0.05);
-    color: #94a3b8;
-    
-    &:disabled {
-      color: rgba(255, 255, 255, 0.2);
-    }
-  }
+  margin-top: 24px;
 }
 
-/* 标签页样式 */
+.upload-panel {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.upload-preview {
+  width: 112px;
+  height: 112px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+}
+
+.preview-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.upload-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.upload-hint {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
 .custom-tabs {
   :deep(.el-tabs__item) {
     color: #94a3b8;
-    font-size: 16px;
-    height: 50px;
-    
-    &.is-active {
-      color: #fff;
-      font-weight: 600;
-    }
-    
-    &:hover {
-      color: #38bdf8;
-    }
+    font-size: 15px;
   }
 
-  :deep(.el-tabs__nav-wrap::after) {
-    background-color: rgba(255, 255, 255, 0.1);
-    height: 1px;
+  :deep(.el-tabs__item.is-active) {
+    color: #38bdf8;
   }
 
   :deep(.el-tabs__active-bar) {
-    background-color: #0ea5e9;
-    height: 3px;
-    border-radius: 3px;
+    background: linear-gradient(90deg, #38bdf8, #7dd3fc);
+  }
+
+  :deep(.el-tabs__nav-wrap::after) {
+    background-color: rgba(148, 163, 184, 0.12);
   }
 }
 
-/* 对话框样式 */
-.custom-dialog {
-  :deep(.el-dialog) {
-    background: #1e293b;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  }
-  
-  :deep(.el-dialog__title) {
-    color: #fff;
-  }
-  
-  :deep(.el-dialog__headerbtn .el-dialog__close) {
-    color: #94a3b8;
-    &:hover {
-      color: #fff;
-    }
+@media (max-width: 1100px) {
+  .stats-grid,
+  .overview-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-.custom-form {
-  :deep(.el-form-item__label) {
-    color: #cbd5e1;
+@media (max-width: 768px) {
+  .admin {
+    padding: 24px 14px 40px;
   }
-  
-  :deep(.el-input__wrapper),
-  :deep(.el-textarea__inner) {
-    background-color: rgba(15, 23, 42, 0.5);
-    box-shadow: none;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #fff;
-    
-    &:hover, &.is-focus {
-      border-color: #0ea5e9;
-    }
-  }
-}
 
-.dialog-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 15px;
-  
-  .cancel-btn {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #cbd5e1;
-    
-    &:hover {
-      border-color: #fff;
-      color: #fff;
-    }
+  .stats-grid,
+  .overview-grid {
+    grid-template-columns: 1fr;
   }
-  
-  .submit-btn {
-    background: #0ea5e9;
-    border: none;
-    
-    &:hover {
-      background: #0891b2;
-    }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar-left,
+  .toolbar-right,
+  .toolbar-right.full-width {
+    width: 100%;
+  }
+
+  .upload-panel {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 </style>

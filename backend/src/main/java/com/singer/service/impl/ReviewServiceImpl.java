@@ -47,14 +47,21 @@ public class ReviewServiceImpl implements ReviewService {
             throw new BusinessException(404, "歌手不存在");
         }
         
-        // 检查是否已评价（排除已拒绝的）
+        // 检查是否已评价
         Review existReview = reviewMapper.selectOne(
                 new LambdaQueryWrapper<Review>()
                         .eq(Review::getUserId, userId)
                         .eq(Review::getSingerId, reviewDTO.getSingerId())
-                        .ne(Review::getStatus, 2) // 已拒绝的评论可以重新提交
         );
         if (existReview != null) {
+            if (Integer.valueOf(2).equals(existReview.getStatus())) {
+                existReview.setRating(reviewDTO.getRating());
+                existReview.setContent(reviewDTO.getContent());
+                existReview.setStatus(1);
+                reviewMapper.updateById(existReview);
+                updateSingerStats(reviewDTO.getSingerId());
+                return getReviewVO(existReview);
+            }
             throw new BusinessException(400, "您已经评价过该歌手，不能重复评价");
         }
         
@@ -73,6 +80,28 @@ public class ReviewServiceImpl implements ReviewService {
         
         // 返回评价信息
         return getReviewVO(review);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public ReviewVO updateReview(Long userId, Long reviewId, ReviewDTO reviewDTO) {
+        Review review = reviewMapper.selectById(reviewId);
+        if (review == null) {
+            throw new BusinessException(404, "评价不存在");
+        }
+        if (!review.getUserId().equals(userId)) {
+            throw new BusinessException(403, "只能修改自己的评价");
+        }
+        if (!review.getSingerId().equals(reviewDTO.getSingerId())) {
+            throw new BusinessException(400, "评价关联的歌手不能修改");
+        }
+
+        review.setRating(reviewDTO.getRating());
+        review.setContent(reviewDTO.getContent());
+        review.setStatus(1);
+        reviewMapper.updateById(review);
+        updateSingerStats(review.getSingerId());
+        return getReviewVO(reviewMapper.selectById(reviewId));
     }
     
     @Override
@@ -243,4 +272,3 @@ public class ReviewServiceImpl implements ReviewService {
         }
     }
 }
-

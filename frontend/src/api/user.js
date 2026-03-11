@@ -41,3 +41,25 @@ export function updateUserPreferences(data) {
     data
   })
 }
+
+/**
+ * 更新用户资料
+ */
+export function updateUserProfile(data) {
+  return request({
+    url: '/user/profile',
+    method: 'put',
+    data
+  })
+}
+
+/**
+ * 修改密码
+ */
+export function updateUserPassword(data) {
+  return request({
+    url: '/user/password',
+    method: 'put',
+    data
+  })
+}
